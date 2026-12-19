@@ -4,8 +4,8 @@
   "stats": {
     "total_files": 375,
     "reviewed": 688,
-    "clean": 144,
-    "fixed": 173,
+    "clean": 143,
+    "fixed": 174,
     "needs_review": 58,
     "out_of_scope": 313,
     "in_scope_files": 375
@@ -167,6 +167,20 @@
           "original": "[formatting] question_mark 1; half_width 6",
           "corrected": "[formatting] normalized",
           "note": "Mechanical normalization: duplicated end punctuation (？。→？, ！。→！, 。。, ，，, 、、), half-width ,;:! next to CJK → full-width, leading/trailing whitespace trimmed; 元曲: 黄?无疆 → 黄耇无疆, crawled HTTP-header paragraph removed"
+        },
+        {
+          "original": "室是远尔",
+          "corrected": "室是远而",
+          "note": "Collation with 识典古籍 (5 books: 十三經解詁, 古香齋鑒賞袖珍叢書十種, 四書章句集注); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "有便佞",
+          "corrected": "友便佞",
+          "note": "Collation with 识典古籍 (8 books: 四書朱子異同條辨, 四書章句集注, 四書集注); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -179,6 +193,13 @@
           "original": "訟則終兇",
           "corrected": "訟則終凶",
           "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "妻妾切忌艷裝",
+          "corrected": "妻妾切忌艷妝",
+          "note": "识典古籍对勘：《朱子文公傳道經世言行錄》《格言纂要》《崇明縣志》《朔平府志》均作「艷妝」，「艷裝」无一见",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
         }
@@ -4050,8 +4071,16 @@
     "五代诗词/huajianji/huajianji-0-preface.json": {
       "date": "2026-06-26",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "响遏行云",
+          "corrected": "响遏青云",
+          "note": "Collation with 识典古籍 (4 books: [雍正]四川通志, 古今圖書集成·文學典, 四川通志); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "五代诗词/huajianji/huajianji-1-juan.json": {
       "date": "2026-10-07",
@@ -4092,6 +4121,27 @@
           "original": "河上望丛柯",
           "corrected": "河上望丛祠",
           "note": "Twin collation with 全唐诗/poet.tang.49000.json#230 (河上望叢祠); 识典古籍: 「祠」 in 3 books (御定全唐詩；花間集；詞綜), dataset reading 「柯」 in 0"
+        },
+        {
+          "original": "小凤战蓖金飐艳",
+          "corrected": "小凤战篦金飐艳",
+          "note": "Collation with 识典古籍 (5 books: 彊村叢書, 御定詞譜, 花間集); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鬓堕低梳髻",
+          "corrected": "倭堕低梳髻",
+          "note": "Collation with 识典古籍 (4 books: 古今圖書集成·閨媛典, 御定全唐詩, 詞綜); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "南歌子·鬓堕低梳髻",
+          "corrected": "南歌子·倭堕低梳髻",
+          "note": "标题/注释随正文首句的对勘修正同步",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -4146,6 +4196,27 @@
           "original": "去往岛经三",
           "corrected": "去住岛经三",
           "note": "Twin collation with 全唐诗/poet.tang.49000.json#414 (去住島經三); 识典古籍: 「住」 in 3 books (御選歷代詩餘；花間集；詞海評林), dataset reading 「往」 in 0"
+        },
+        {
+          "original": "烛尽香残帘半卷",
+          "corrected": "烛烬香残帘半卷",
+          "note": "Collation with 识典古籍 (7 books: 古今圖書集成·閨媛典, 古今詞統, 御定全唐詩); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "满街垂杨绿陰长",
+          "corrected": "满街垂柳绿陰长",
+          "note": "Collation with 识典古籍 (2 books: 御定全唐詩, 花間集); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "诉衷情·烛尽香残帘半卷",
+          "corrected": "诉衷情·烛烬香残帘半卷",
+          "note": "标题/注释随正文首句的对勘修正同步",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -4173,6 +4244,20 @@
           "original": "钿笼金销睡鸳鸯",
           "corrected": "钿笼金锁睡鸳鸯",
           "note": "Twin collation with 全唐诗/poet.tang.49000.json#768 (鈿籠金鎖睡鴛鴦); 识典古籍: 「鎖」 in 5 books (古今别腸詞選；唐宋諸賢絶妙詞選；花草稡編), dataset reading 「销」 in 0"
+        },
+        {
+          "original": "休轻唯有主人怜",
+          "corrected": "体轻唯有主人怜",
+          "note": "Collation with 识典古籍 (2 books: 御選歷代詩餘, 花間集); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "金凤搔头堕鬓斜",
+          "corrected": "金凤搔头坠鬓斜",
+          "note": "Collation with 识典古籍 (2 books: 古今圖書集成·閨媛典, 花間集); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -4270,6 +4355,62 @@
           "original": "独坐含颦吹风竹",
           "corrected": "独坐含颦吹凤竹",
           "note": "Twin collation with 全唐诗/poet.tang.49000.json#644 (獨坐含嚬吹鳳竹); 识典古籍: 「鳳」 in 5 books (唐宋八家詞；御選歷代詩餘；花間集), dataset reading 「风」 in 0"
+        },
+        {
+          "original": "戴玉璁",
+          "corrected": "戴玉珑璁",
+          "note": "Collation with 识典古籍 (2 books: 詞譜, 詩餘圖譜); dataset reading attested in none of the retrieved books; corrected by reviewer",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "梦难见",
+          "corrected": "梦难凭",
+          "note": "Collation with 识典古籍 (8 books: 唐宋諸賢絶妙詞選, 嘯餘譜, 文體明辯); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "庭中丁香千结",
+          "corrected": "庭下丁香千结",
+          "note": "Collation with 识典古籍 (5 books: 嘯餘譜, 文體明辯附錄, 花間集); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "梁同双燕飞",
+          "corrected": "梁间双燕飞",
+          "note": "Collation with 识典古籍 (2 books: 古今圖書集成·閨媛典, 御選歷代詩餘); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "红缨锦襜出长揪",
+          "corrected": "红缨锦襜出长楸",
+          "note": "Collation with 识典古籍 (3 books: 填詞圖譜, 文體明辯, 花間集); dataset reading attested in none of the retrieved books; corrected by reviewer",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "晴天眠沙鸂鶒稳",
+          "corrected": "晴日眠沙鸂鶒稳",
+          "note": "Collation with 识典古籍 (3 books: 御定全唐詩, 花間集, 詞苑英華); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "云散碧云长",
+          "corrected": "云散碧天长",
+          "note": "Collation with 识典古籍 (2 books: 花草稡編, 花間集); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "长揪：有楸树的大道",
+          "corrected": "长楸：有楸树的大道",
+          "note": "标题/注释随正文首句的对勘修正同步",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -4327,6 +4468,20 @@
           "original": "菱花掩却翠鬓欹",
           "corrected": "菱花掩却翠鬟欹",
           "note": "Twin collation with 全唐诗/poet.tang.49000.json#468 (菱花掩却翠鬟欹); 识典古籍: 「鬟」 in 3 books (花間集；詞綜；詩餘廣選), dataset reading 「鬓」 in 0"
+        },
+        {
+          "original": "此时恨不驾鸾凤",
+          "corrected": "此时恨不驾鸾皇",
+          "note": "Collation with 识典古籍 (3 books: 御定全唐詩, 花間集, 詞苑英華); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "5.鸾凤--鸾鸟与凤凰",
+          "corrected": "5.鸾皇--鸾鸟与凤凰",
+          "note": "标题/注释随正文首句的对勘修正同步",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -4398,6 +4553,41 @@
           "note": "顾敻《献衷心》: missing 屏 (the line pairs with 「绣鸳鸯帐暖」). 识典古籍《花間集》明刻本卷三, 湯顯祖評本卷三, 影印本卷八, 《文體明辯附錄》卷十, 《御選歷代詩餘》卷四五, 《御定詞譜》卷十四; also 全唐诗 卷 (顧敻《獻衷心》, before the 3cf4574 merge)",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "云峡风高叶乱飞",
+          "corrected": "云澹风高叶乱飞",
+          "note": "Collation with 识典古籍 (3 books: 古今圖書集成·閨媛典, 花間集, 詞苑英華); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "秋夜香闺思寂寞",
+          "corrected": "秋夜香闺思寂寥",
+          "note": "Collation with 识典古籍 (3 books: 花草稡編, 花間集, 詞綜); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鸳孤衾",
+          "corrected": "怨孤衾",
+          "note": "Collation with 识典古籍 (8 books: 古今詞統, 文體明辯附錄, 花間集); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "浣溪沙·云峡风高叶乱飞",
+          "corrected": "浣溪沙·云澹风高叶乱飞",
+          "note": "标题/注释随正文首句的对勘修正同步",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "杨柳枝·秋夜香闺思寂寞",
+          "corrected": "杨柳枝·秋夜香闺思寂寥",
+          "note": "标题/注释随正文首句的对勘修正同步",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -4539,6 +4729,34 @@
           "original": "檐声幽",
           "corrected": "橹声幽",
           "note": "Twin collation with 全唐诗/poet.tang.49000.json#603 (櫓聲幽); 识典古籍: 「櫓」 in 2 books (花草稡編；花間集), dataset reading 「檐」 in 0"
+        },
+        {
+          "original": "莺啼楚岸春山暮",
+          "corrected": "莺啼楚岸春天暮",
+          "note": "Collation with 识典古籍 (5 books: 御定全唐詩, 御選歷代詩餘, 花草稡編); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "焦红衫映绿罗裙",
+          "corrected": "焦红衫映绿罗裾",
+          "note": "Collation with 识典古籍 (2 books: 古今圖書集成·閨媛典, 花間集); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "轻烟曳翠裙",
+          "corrected": "轻烟曳翠裾",
+          "note": "Collation with 识典古籍 (2 books: 御定全唐詩, 花間集); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "啼鸟似逐离散",
+          "corrected": "啼鸟似逐离歌",
+          "note": "Collation with 识典古籍 (4 books: 唐宋諸賢絶妙詞選, 御定詞譜, 御選歷代詩餘); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -4607,6 +4825,27 @@
           "original": "待月池馆空逝水",
           "corrected": "待月池台空逝水",
           "note": "Twin collation with 全唐诗/poet.tang.49000.json#75 (待月池臺空逝水); 识典古籍: 「臺」 in 4 books ([御選]歷代詩餘；御選歷代詩餘；花草稡編), dataset reading 「馆」 in 0"
+        },
+        {
+          "original": "待踏马啼清夜月",
+          "corrected": "待踏马蹄清夜月",
+          "note": "Collation with 识典古籍 (3 books: 楊升庵詞品, 欣賞續編十種, 重訂欣賞編); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "寒雁高飞人未还",
+          "corrected": "塞雁高飞人未还",
+          "note": "Collation with 识典古籍 (6 books: 嘯餘譜, 增正詩餘圖譜, 花草稡編); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "映花楼阁谩斜晖",
+          "corrected": "荫花楼阁谩斜晖",
+          "note": "Collation with 识典古籍 (2 books: 十名家詞集, 南唐二主詞); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -121216,6 +121455,27 @@
           "note": "删除网页底本混入的拼音注音（ASCII 残渣），正文不变",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "其机物也",
+          "corrected": "其机畅也",
+          "note": "Collation with 识典古籍 (2 books: 幽夢影, 幽夢影 幽夢續影); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "闻羸马项下铃铎声",
+          "corrected": "闻骡马项下铃铎声",
+          "note": "Collation with 识典古籍 (2 books: 幽夢影, 幽夢影 幽夢續影); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "此下则无物也",
+          "corrected": "此下则无物矣",
+          "note": "Collation with 识典古籍 (2 books: 幽夢影, 幽夢影 幽夢續影); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
