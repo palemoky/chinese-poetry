@@ -1332,6 +1332,20 @@
           "note": "Collation with 识典古籍 (2 books: 國朝詩别裁集, 通志堂集); dataset reading attested in none of the retrieved books",
           "date": "2026-11-07",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "严霜拥絮频惊起",
+          "corrected": "严宵拥絮频惊起",
+          "note": "Collation with 识典古籍 (2 books: 瑶華集, 納蘭詞); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "我自中宵成转侧",
+          "corrected": "我自终宵成转侧",
+          "note": "Collation with 识典古籍 (2 books: 納蘭詞, 飲水詞鈔); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -2570,6 +2584,55 @@
           "note": "Collation with 识典古籍 (2 books: 楚辭, 楚辭章句); dataset reading attested in none of the retrieved books",
           "date": "2026-11-07",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "何之迁之",
+          "corrected": "何以迁之",
+          "note": "Collation with 识典古籍 (3 books: 八代文鈔, 楚辭, 楚辭章句); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "虚以待之存",
+          "corrected": "虚以待之兮",
+          "note": "Collation with 识典古籍 (5 books: 呂純陽真人沁園春丹詞注解, 楚辭, 楚辭章句); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "纷容与而并驰",
+          "corrected": "纷溶与而并驰",
+          "note": "Collation with 识典古籍 (2 books: 楚辭新集注, 楚辭章句); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "召黔赢而见之兮",
+          "corrected": "召黔羸而见之兮",
+          "note": "Collation with 识典古籍 (4 books: 八代文鈔, 楚辭, 楚辭章句); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "经营四方兮",
+          "corrected": "经营四荒兮",
+          "note": "Collation with 识典古籍 (3 books: 敦艮吉齋文鈔, 楚辭注評, 楚辭章句); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "趠龙赩只",
+          "corrected": "逴龙赩只",
+          "note": "Collation with 识典古籍 (11 books: 全上古三代秦漢三國六朝文 全上古三代文, 六藝流别, 南漘楛語); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "原壹见阳春之白日兮",
+          "corrected": "愿壹见阳春之白日兮",
+          "note": "Collation with 识典古籍 (2 books: 楚辭, 楚辭章句); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
