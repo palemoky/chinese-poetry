@@ -363,6 +363,20 @@
           "note": "typo 冰 → 衝 and over-converted 發 → 髮; 《幼學瓊林·身體》「怒髮衝冠，藺相如之英氣勃勃」(《史記·廉頗藺相如列傳》)",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鉅艦",
+          "corrected": "巨艦",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "親倖細柳營",
+          "corrected": "親幸細柳營",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -452,6 +466,27 @@
           "original": "從冂從ㄋ。ㄋ。古文及",
           "corrected": "從冂從乁。乁。古文及",
           "note": "bopomofo garble ㄋ → 乁 (U+4E41); 《說文》市：「从冂从乁，乁，古文及」",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "說雲。以事類",
+          "corrected": "說云。以事類",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "說文雲。",
+          "corrected": "說文云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "山海經雲。",
+          "corrected": "山海經云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
         }
@@ -1126,6 +1161,13 @@
         {
           "original": "行人慾斷魂",
           "corrected": "行人欲斷魂",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鉅艦",
+          "corrected": "巨艦",
           "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
@@ -2444,6 +2486,174 @@
           "original": "故餘與",
           "corrected": "故余與",
           "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "之禁雲。",
+          "corrected": "之禁云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "不能去雲。",
+          "corrected": "不能去云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "許由冢雲。",
+          "corrected": "許由冢云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "稱於世雲。",
+          "corrected": "稱於世云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "“上九”雲：",
+          "corrected": "“上九”云：",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "爲之序雲。",
+          "corrected": "爲之序云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "去年書雲：",
+          "corrected": "去年書云：",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "東野雲，",
+          "corrected": "東野云，",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "作是頌雲：",
+          "corrected": "作是頌云：",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "橐駝雲。",
+          "corrected": "橐駝云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "「都料匠」雲。",
+          "corrected": "「都料匠」云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "竹工雲：",
+          "corrected": "竹工云：",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "遺於世雲。",
+          "corrected": "遺於世云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "不復雲。",
+          "corrected": "不復云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "《水經》雲：",
+          "corrected": "《水經》云：",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "相慰雲。",
+          "corrected": "相慰云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "“閱江”雲。",
+          "corrected": "“閱江”云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "《玉藻》雲：",
+          "corrected": "《玉藻》云：",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "來，雲：“",
+          "corrected": "來，云：“",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "滄浪僧雲。",
+          "corrected": "滄浪僧云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "嚮慕雲。",
+          "corrected": "嚮慕云。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "則噁心生",
+          "corrected": "則惡心生",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "佈政優優",
+          "corrected": "布政優優",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "倖臣",
+          "corrected": "幸臣",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
         }
