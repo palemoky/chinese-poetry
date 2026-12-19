@@ -4,8 +4,8 @@
   "stats": {
     "total_files": 375,
     "reviewed": 688,
-    "clean": 154,
-    "fixed": 163,
+    "clean": 144,
+    "fixed": 173,
     "needs_review": 58,
     "out_of_scope": 313,
     "in_scope_files": 375
@@ -145,26 +145,303 @@
     "蒙学/zhuzijiaxun.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "訟則終兇",
+          "corrected": "訟則終凶",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/zengguangxianwen.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "鹹",
+          "corrected": "咸",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/youxueqionglin.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "鬆",
+          "corrected": "松",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "膏樑",
+          "corrected": "膏粱",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "樑肉",
+          "corrected": "粱肉",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "樑",
+          "corrected": "梁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (5 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "以幹主",
+          "corrected": "以干主",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "晉之幹寶",
+          "corrected": "晉之干寶",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "仁裏",
+          "corrected": "仁里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "編裏甲",
+          "corrected": "編里甲",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "漢高鬥胸",
+          "corrected": "漢高斗胸",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "讀正月爲徵",
+          "corrected": "讀正月爲征",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "伐下謂之徵",
+          "corrected": "伐下謂之征",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "類也，徵，進也",
+          "corrected": "類也，征，進也",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "匯徵之途",
+          "corrected": "匯征之途",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "範叔",
+          "corrected": "范叔",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "廉範",
+          "corrected": "廉范",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "張範",
+          "corrected": "張范",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "範丹",
+          "corrected": "范丹",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "嶽武穆",
+          "corrected": "岳武穆",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "\"製作\"",
+          "corrected": "\"制作\"",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "曰纔是大方家",
+          "corrected": "曰才是大方家",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "週末無寒年",
+          "corrected": "周末無寒年",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "人物誌",
+          "corrected": "人物志",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "三臺",
+          "corrected": "三台",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "臺輔",
+          "corrected": "台輔",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "歷日是神農",
+          "corrected": "曆日是神農",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "谷種",
+          "corrected": "穀種",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/wenzimengqiu.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "鹹",
+          "corrected": "咸",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (4 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "二幹字",
+          "corrected": "二千字",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "詳裏切",
+          "corrected": "詳里切",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "即裏切",
+          "corrected": "即里切",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "胥裏切",
+          "corrected": "胥里切",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "直裏切",
+          "corrected": "直里切",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "此酒鬥之鬥之正字",
+          "corrected": "此酒斗之斗之正字",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "古鬥有柄",
+          "corrected": "古斗有柄",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "醜",
+          "corrected": "丑",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (12 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "從羊從醜。醜亦聲",
+          "corrected": "從羊從丑。丑亦聲",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "屍",
+          "corrected": "尸",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (19 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/tangshisanbaishou.json": {
       "date": "2026-10-07",
@@ -210,32 +487,421 @@
           "original": "雨淋日灸野火燎",
           "corrected": "雨淋日炙野火燎",
           "note": "Twin collation with 全唐诗/poet.tang.18000.json#41 (雨淋日炙野火燎); 识典古籍: 「炙」 in 4 books (東萊集注類編觀瀾文甲集；淵鑑類函；韓愈集), dataset reading 「灸」 in 0"
+        },
+        {
+          "original": "鬆",
+          "corrected": "松",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (13 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "樑",
+          "corrected": "梁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (8 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鹹",
+          "corrected": "咸",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "長幹",
+          "corrected": "長干",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (5 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "淚不幹",
+          "corrected": "淚不乾",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "淚痕幹",
+          "corrected": "淚痕乾",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "淚始幹",
+          "corrected": "淚始乾",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "直上幹雲霄",
+          "corrected": "直上干雲霄",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "數裏",
+          "corrected": "數里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "思田裏",
+          "corrected": "思田里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "錦裏",
+          "corrected": "錦里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "萬裏",
+          "corrected": "萬里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "十裏",
+          "corrected": "十里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "長干裏",
+          "corrected": "長干里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "銷愁鬥幾千",
+          "corrected": "銷愁斗幾千",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "大如鬥",
+          "corrected": "大如斗",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "字如鬥",
+          "corrected": "字如斗",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "清酒鬥十千",
+          "corrected": "清酒斗十千",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "萬里徵。",
+          "corrected": "萬里征。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵袍",
+          "corrected": "征袍",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵人",
+          "corrected": "征人",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (5 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵怨",
+          "corrected": "征怨",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵南將",
+          "corrected": "征南將",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "西出徵",
+          "corrected": "西出征",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "安禪製毒龍",
+          "corrected": "安禪制毒龍",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "興是清秋髮",
+          "corrected": "興是清秋發",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "不插發",
+          "corrected": "不插髮",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "散發",
+          "corrected": "散髮",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "噫籲嚱",
+          "corrected": "噫吁嚱",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "神縱慾福",
+          "corrected": "神縱欲福",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "日色慾盡",
+          "corrected": "日色欲盡",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
     "蒙学/shenglvqimeng.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "鬆",
+          "corrected": "松",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (10 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "樑",
+          "corrected": "梁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鹹",
+          "corrected": "咸",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "溼對幹",
+          "corrected": "溼對乾",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "裏詠",
+          "corrected": "里詠",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵鼙",
+          "corrected": "征鼙",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵蠻",
+          "corrected": "征蠻",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "葛被湯徵",
+          "corrected": "葛被湯征",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵袍",
+          "corrected": "征袍",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵人",
+          "corrected": "征人",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "範甑",
+          "corrected": "范甑",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "卦爻佔",
+          "corrected": "卦爻占",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "三臺",
+          "corrected": "三台",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鬱郁",
+          "corrected": "鬱鬱",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/sanzijing-traditional.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "逞幹戈",
+          "corrected": "逞干戈",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "宜立誌",
+          "corrected": "宜立志",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "谷梁",
+          "corrected": "穀梁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/sanzijing-new.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "十幹者",
+          "corrected": "十干者",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "射，禦書數",
+          "corrected": "射，御書數",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "國誌四",
+          "corrected": "國志四",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "宜立誌",
+          "corrected": "宜立志",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "谷梁",
+          "corrected": "穀梁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/qianziwen.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "妾禦績紡",
+          "corrected": "妾御績紡",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "守真誌滿",
+          "corrected": "守真志滿",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/qianjiashi.json": {
       "date": "2026-10-07",
@@ -351,6 +1017,104 @@
           "original": "雲物淒涼拂署流",
           "corrected": "雲物淒涼拂曙流",
           "note": "Twin collation with 全唐诗/poet.tang.30000.json#317 (雲物淒涼拂曙流); 识典古籍: 「曙」 in 3 books (唐百家詩選；唐詩紀事；唐詩鼓吹), dataset reading 「署」 in 0"
+        },
+        {
+          "original": "鬆",
+          "corrected": "松",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "樑",
+          "corrected": "梁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鹹",
+          "corrected": "咸",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "長幹",
+          "corrected": "長干",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "數裏",
+          "corrected": "數里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "六七裏",
+          "corrected": "六七里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "思田裏",
+          "corrected": "思田里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "錦裏",
+          "corrected": "錦里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "萬里徵。",
+          "corrected": "萬里征。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "遠從徵。",
+          "corrected": "遠從征。",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵雁",
+          "corrected": "征雁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "範叔",
+          "corrected": "范叔",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "安禪製毒龍",
+          "corrected": "安禪制毒龍",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "行人慾斷魂",
+          "corrected": "行人欲斷魂",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -560,14 +1324,149 @@
     "蒙学/baijiaxing.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "鹹",
+          "corrected": "咸",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "段幹",
+          "corrected": "段干",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "幹解",
+          "corrected": "干解",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "百裏",
+          "corrected": "百里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "奚範彭郎",
+          "corrected": "奚范彭郎",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "嶽帥緱亢",
+          "corrected": "岳帥緱亢",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "伍余元蔔",
+          "corrected": "伍余元卜",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "谷梁",
+          "corrected": "穀梁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鐘徐邱駱",
+          "corrected": "鍾徐邱駱",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鐘離宇文",
+          "corrected": "鍾離宇文",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "樊胡淩霍",
+          "corrected": "樊胡凌霍",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "遊竺權逯",
+          "corrected": "游竺權逯",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "origin: 範",
+          "corrected": "范",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "origin: 乾",
+          "corrected": "干",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "origin: 鐘",
+          "corrected": "鍾",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "origin: 鐘離",
+          "corrected": "鍾離",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "origin: 逢",
+          "corrected": "逄",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "origin: 庚",
+          "corrected": "庾",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/dizigui.json": {
       "date": "2026-06-27",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "悅複諫",
+          "corrected": "悅復諫",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "蒙学/guwenguanzhi.json": {
       "date": "2026-10-06",
@@ -588,6 +1487,937 @@
           "original": "景翳翳以將入，撫孤鬆而盤桓。\",\n ",
           "corrected": "景翳翳以將入，撫孤松而盤桓。\",\n ",
           "note": "Simplified→traditional conversion error: 孤鬆 → 孤松 (context-checked; e.g. 斗 dipper/constellation, 髮 hair, 谷 valley, 后 sovereign/earth deity, 范/松 names & pine)"
+        },
+        {
+          "original": "鬆",
+          "corrected": "松",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "樑",
+          "corrected": "梁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (39 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鹹",
+          "corrected": "咸",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (23 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "段幹",
+          "corrected": "段干",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "幹青雲",
+          "corrected": "干青雲",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "遍幹諸侯",
+          "corrected": "遍干諸侯",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "未嘗幹之",
+          "corrected": "未嘗干之",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "以幹譽",
+          "corrected": "以干譽",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "幹若敗絮",
+          "corrected": "乾若敗絮",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "幹羽",
+          "corrected": "干羽",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "懼乾季孫",
+          "corrected": "懼干季孫",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "數裏",
+          "corrected": "數里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "司裏",
+          "corrected": "司里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "裏革",
+          "corrected": "里革",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (4 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "千裏",
+          "corrected": "千里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "六裏",
+          "corrected": "六里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "二三裏",
+          "corrected": "二三里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "六七裏",
+          "corrected": "六七里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "七裏",
+          "corrected": "七里",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "斯文，裏之人",
+          "corrected": "斯文，里之人",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "笑於裏之人",
+          "corrected": "笑於里之人",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "過裏肆",
+          "corrected": "過里肆",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鬥糧",
+          "corrected": "斗糧",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "五六鬥",
+          "corrected": "五六斗",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "牛鬥之墟",
+          "corrected": "牛斗之墟",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鬥斛",
+          "corrected": "斗斛",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "剖鬥折衡",
+          "corrected": "剖斗折衡",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "女實徵之",
+          "corrected": "女實征之",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵東之諸侯",
+          "corrected": "征東之諸侯",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "諫徵犬戎",
+          "corrected": "諫征犬戎",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "將徵犬戎",
+          "corrected": "將征犬戎",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵不享",
+          "corrected": "征不享",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "徵討",
+          "corrected": "征討",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "不享徵之",
+          "corrected": "不享征之",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "不聽，遂徵之",
+          "corrected": "不聽，遂征之",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "明年不徵",
+          "corrected": "明年不征",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "範宣子",
+          "corrected": "范宣子",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "範臺",
+          "corrected": "范臺",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "範睢",
+          "corrected": "范睢",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "或立或僕",
+          "corrected": "或立或仆",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "有碑僕道",
+          "corrected": "有碑仆道",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘於僕碑",
+          "corrected": "余於仆碑",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "抶而僕之",
+          "corrected": "抶而仆之",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "屍佼",
+          "corrected": "尸佼",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "割地定製",
+          "corrected": "割地定制",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "君侯製作",
+          "corrected": "君侯制作",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "至於製作",
+          "corrected": "至於制作",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "墨以定製",
+          "corrected": "墨以定制",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "子房纔有餘",
+          "corrected": "子房才有餘",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "而量小，纔有餘",
+          "corrected": "而量小，才有餘",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "臣等纔有限",
+          "corrected": "臣等才有限",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "睏乏",
+          "corrected": "困乏",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "焉闢害",
+          "corrected": "焉辟害",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "所闢風雨",
+          "corrected": "所辟風雨",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "闢在荊山",
+          "corrected": "辟在荊山",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "刑罰之闢",
+          "corrected": "刑罰之辟",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "流闢於裔土",
+          "corrected": "流辟於裔土",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "愆則有闢",
+          "corrected": "愆則有辟",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "避闢",
+          "corrected": "避辟",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "諸侯闢舍",
+          "corrected": "諸侯辟舍",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "又類闢",
+          "corrected": "又類辟",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "夫闢者",
+          "corrected": "夫辟者",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "即闢荀慈明",
+          "corrected": "即辟荀慈明",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "又闢孔文舉",
+          "corrected": "又辟孔文舉",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "州籲",
+          "corrected": "州吁",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (4 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "“籲，子來前",
+          "corrected": "“吁，子來前",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "佔小善者",
+          "corrected": "占小善者",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "其佔爲有年",
+          "corrected": "其占爲有年",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "二週",
+          "corrected": "二周",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "長曰週六",
+          "corrected": "長曰周六",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "當複用",
+          "corrected": "當復用",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "若複數年",
+          "corrected": "若復數年",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "必複用",
+          "corrected": "必復用",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "不可複用",
+          "corrected": "不可復用",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "物採",
+          "corrected": "物采",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "少採夕月",
+          "corrected": "少采夕月",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "丹青不爲採",
+          "corrected": "丹青不爲采",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "《採齊》",
+          "corrected": "《采齊》",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "俊採星馳",
+          "corrected": "俊采星馳",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "採椽",
+          "corrected": "采椽",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "則兇中之",
+          "corrected": "則凶中之",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "孰吉孰兇",
+          "corrected": "孰吉孰凶",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "有兇有吉",
+          "corrected": "有凶有吉",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "夫子兇者",
+          "corrected": "夫子凶者",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "嫁娶兇葬",
+          "corrected": "嫁娶凶葬",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "死之慾速朽",
+          "corrected": "死之欲速朽",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "喪之慾速貧",
+          "corrected": "喪之欲速貧",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "寡人慾以",
+          "corrected": "寡人欲以",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "秦王之慾尊",
+          "corrected": "秦王之欲尊",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "惟怪之慾聞",
+          "corrected": "惟怪之欲聞",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "古之慾明明德",
+          "corrected": "古之欲明明德",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "增之慾殺",
+          "corrected": "增之欲殺",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "君子之慾得",
+          "corrected": "君子之欲得",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "士之慾垂名",
+          "corrected": "士之欲垂名",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "天讚我也",
+          "corrected": "天贊我也",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "夏後",
+          "corrected": "夏后",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "惟我後之德",
+          "corrected": "惟我后之德",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鬱郁",
+          "corrected": "鬱鬱",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘嘗西至",
+          "corrected": "余嘗西至",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘讀",
+          "corrected": "余讀",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘以所聞",
+          "corrected": "余以所聞",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘悲",
+          "corrected": "余悲",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (3 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘聞",
+          "corrected": "余聞",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (5 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "且餘嘗",
+          "corrected": "且余嘗",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "是餘之罪",
+          "corrected": "是余之罪",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘家貧",
+          "corrected": "余家貧",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "勸餘爲",
+          "corrected": "勸余爲",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "告餘以",
+          "corrected": "告余以",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "故餘爲之傳",
+          "corrected": "故余爲之傳",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘將告",
+          "corrected": "余將告",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘既哭",
+          "corrected": "余既哭",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘自錢塘",
+          "corrected": "余自錢塘",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "疑餘之",
+          "corrected": "疑余之",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "見餘之",
+          "corrected": "見余之",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘自齊安",
+          "corrected": "余自齊安",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘方心動",
+          "corrected": "余方心動",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘是以記",
+          "corrected": "余是以記",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘既聳然",
+          "corrected": "余既聳然",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "而餘兄",
+          "corrected": "而余兄",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘之同年",
+          "corrected": "余之同年",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘曰：",
+          "corrected": "余曰：",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (5 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "「餘之知生",
+          "corrected": "「余之知生",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "若餘之",
+          "corrected": "若余之",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "謂餘之迂",
+          "corrected": "謂余之迂",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘與四人",
+          "corrected": "余與四人",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘之力",
+          "corrected": "余之力",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘之所得",
+          "corrected": "余之所得",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘弟",
+          "corrected": "余弟",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘嘗譜",
+          "corrected": "余嘗譜",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘以爲",
+          "corrected": "余以爲",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘少時",
+          "corrected": "余少時",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "餘自是",
+          "corrected": "余自是",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "故餘與",
+          "corrected": "故余與",
+          "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
