@@ -127,6 +127,34 @@
           "note": "Collation with 识典古籍 (4 books: 吕氏家塾讀詩記, 蘇氏詩集傳, 詩纘緒); dataset reading attested in none of the retrieved books",
           "date": "2026-11-07",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "陶复陶冗",
+          "corrected": "陶复陶穴",
+          "note": "Collation with 识典古籍 (5 books: 弘道錄, 毛詩傳箋, 詩總聞); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "复俾我悖",
+          "corrected": "覆俾我悖",
+          "note": "Collation with 识典古籍 (2 books: 毛詩原解, 諸經纂注); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "溥言駉者",
+          "corrected": "薄言駉者",
+          "note": "Collation with 识典古籍 (12 books: 十三經解詁, 古今圖書集成·戎政典, 呂氏家塾讀詩記); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "鲁邦是尝",
+          "corrected": "鲁邦是常",
+          "note": "Collation with 识典古籍 (4 books: 毛詩, 詩緝, 詩補傳); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
