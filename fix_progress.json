@@ -356,6 +356,13 @@
           "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "怒發冰冠",
+          "corrected": "怒髮衝冠",
+          "note": "typo 冰 → 衝 and over-converted 發 → 髮; 《幼學瓊林·身體》「怒髮衝冠，藺相如之英氣勃勃」(《史記·廉頗藺相如列傳》)",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -438,6 +445,13 @@
           "original": "屍",
           "corrected": "尸",
           "note": "s2t over-conversion: wrong traditional character for the sense in context (19 occurrences); see docs/蒙学简转繁误转.md",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "從冂從ㄋ。ㄋ。古文及",
+          "corrected": "從冂從乁。乁。古文及",
+          "note": "bopomofo garble ㄋ → 乁 (U+4E41); 《說文》市：「从冂从乁，乁，古文及」",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
         }
