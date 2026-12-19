@@ -119710,6 +119710,13 @@
           "note": "Truncated author name: the non-GB2312 character was dropped on import. Evidence: 识典古籍《詞品》, 《碎金詞譜》卷十「查荎透碧霄」.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "但原年年",
+          "corrected": "但愿年年",
+          "note": "typo 原 → 愿 (願 mis-simplified, same pattern as 楚辞 原遂推 → 愿遂推); 蔡伸《柳梢青·联璧寻春》「但愿年年，春风有信，人心长久」(《友古词》)",
+          "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
