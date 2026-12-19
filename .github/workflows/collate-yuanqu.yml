@@ -108,8 +108,9 @@ jobs:
           overwrite: true
 
       # 首尾相接：还有没检索的就立刻触发下一轮，不等定时（GitHub 的定时任务常被延迟或丢弃）。
-      # 新的一轮在 concurrency 组里排队，等本轮结束才开始。两种情况不触发，所以会自己停：
+      # 新的一轮在 concurrency 组里排队，等本轮结束才开始。三种情况不触发，所以会自己停：
       #   - 本轮已把剩余的跑完（个别始终检索不出的条目留给定时任务重试）；
+      #   - 已有一轮（定时触发的）在排队，由它接着跑；
       #   - 本轮成功不到一半：search.mjs 对单条失败只记录不报错，被限流时不能接着猛跑。
       - name: Trigger next run
         env:
@@ -132,7 +133,13 @@ jobs:
           print('yes' if remaining > running and gained * 2 >= running else 'no')
           PY
           )
-          if [ "$next" = yes ]; then
+          # 定时任务若已在排队，就由它接着跑：concurrency 组只保留一个排队的运行，再触发会把它取消掉
+          waiting=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow collate-yuanqu.yml -L 20 --json status \
+            --jq '[.[] | select(.status == "pending" or .status == "queued" or .status == "waiting" or .status == "requested")] | length')
+          echo "waiting=$waiting"
+          if [ "$next" = yes ] && [ "$waiting" -gt 0 ]; then
+            echo "已有一轮在排队，不重复触发。"
+          elif [ "$next" = yes ]; then
             gh workflow run collate-yuanqu.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f limit="$LIMIT"
           else
             echo "不再触发下一轮（已跑完，或本轮成功率过低）。"
