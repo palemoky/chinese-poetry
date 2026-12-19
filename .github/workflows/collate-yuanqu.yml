@@ -1,4 +1,4 @@
-# 元曲对勘：每 4 小时检索识典古籍一批、分析，并上传审核表。说明见 docs/元曲对勘.md。
+# 元曲对勘：每 3 小时检索识典古籍一批、分析，并上传审核表。说明见 docs/元曲对勘.md。
 # 检索结果缓存（work 目录）通过 actions/cache 在各次运行之间延续；审核与写回由人在本地完成。
 name: Collate 元曲
 
@@ -85,4 +85,14 @@ jobs:
             ${{ env.W }}/review.tsv
             ${{ env.W }}/state.json
             ${{ env.W }}/plan.json
-          retention-days: 30
+          retention-days: 90
+
+      # 审核时要复查全部检索片段，所以检索结果也要取得回来；Actions 缓存 7 天不用就会被清掉
+      - name: Upload search results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: collate-yuanqu-results
+          path: ${{ env.W }}/results.jsonl
+          retention-days: 90
+          overwrite: true
