@@ -1,4 +1,4 @@
-# 元曲对勘：每 4.2 小时检索识典古籍一批、分析，并上传审核表。说明见 docs/元曲对勘.md。
+# 元曲对勘：分批检索识典古籍、分析，并上传审核表；每轮结束自动触发下一轮，定时（每 4.2 小时）只作兜底。说明见 docs/元曲对勘.md。
 # 检索结果缓存（work 目录）通过 actions/cache 在各次运行之间延续；审核与写回由人在本地完成。
 name: Collate 元曲
 
@@ -25,6 +25,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: write # 本轮结束后触发下一轮（见最后一步）
 
 env:
   W: /home/runner/collate-work # 放在仓库外：检索结果缓存会有数百 MB
@@ -63,7 +64,8 @@ jobs:
         run: python3 scripts/collate.py plan --dir 元曲 --work "$W"
 
       - name: Search 识典古籍
-        run: node scripts/shidian/search.mjs "$W/queries.json" "$W/results.jsonl" --limit "${{ inputs.limit || '2000' }}"
+        shell: bash # 带 pipefail：检索失败时不被 tee 掩盖
+        run: node scripts/shidian/search.mjs "$W/queries.json" "$W/results.jsonl" --limit "${{ inputs.limit || '2000' }}" | tee "$RUNNER_TEMP/search.log"
 
       - name: Analyze
         run: |
@@ -104,3 +106,34 @@ jobs:
           path: ${{ env.W }}/results.jsonl
           retention-days: 90
           overwrite: true
+
+      # 首尾相接：还有没检索的就立刻触发下一轮，不等定时（GitHub 的定时任务常被延迟或丢弃）。
+      # 新的一轮在 concurrency 组里排队，等本轮结束才开始。两种情况不触发，所以会自己停：
+      #   - 本轮已把剩余的跑完（个别始终检索不出的条目留给定时任务重试）；
+      #   - 本轮成功不到一半：search.mjs 对单条失败只记录不报错，被限流时不能接着猛跑。
+      - name: Trigger next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT: ${{ inputs.limit || '2000' }}
+        run: |
+          next=$(python3 - <<'PY'
+          import json, os, re
+          log = open(os.path.join(os.environ['RUNNER_TEMP'], 'search.log'), encoding='utf-8').read()
+          m = re.search(r'(\d+) already done, (\d+) remaining, running (\d+) now', log)
+          before, remaining, running = map(int, m.groups())
+          ok = set()
+          for line in open(os.path.join(os.environ['W'], 'results.jsonl'), encoding='utf-8'):
+              if line.strip():
+                  r = json.loads(line)
+                  if not r.get('err') and '生成语料表格并进行分析' in (r.get('text') or ''):
+                      ok.add(r['q'])
+          gained = len(ok) - before
+          print(f'remaining={remaining} running={running} gained={gained}', file=__import__('sys').stderr)
+          print('yes' if remaining > running and gained * 2 >= running else 'no')
+          PY
+          )
+          if [ "$next" = yes ]; then
+            gh workflow run collate-yuanqu.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f limit="$LIMIT"
+          else
+            echo "不再触发下一轮（已跑完，或本轮成功率过低）。"
+          fi
