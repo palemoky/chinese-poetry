@@ -426,6 +426,27 @@
           "note": "s2t over-conversion: wrong traditional character for the sense in context (1 occurrence); see docs/蒙学简转繁误转.md",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "季市一諾千金",
+          "corrected": "季布一諾千金",
+          "note": "识典古籍对勘（人事）：2 books: 寄傲山房塾課新增幼學故事瓊林, 較正幼學須知成語考；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "博學之德",
+          "corrected": "博學之儒",
+          "note": "识典古籍对勘（文事）：2 books: 寄傲山房塾課新增幼學故事瓊林, 較正幼學須知成語考；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "燎草塞責",
+          "corrected": "潦草塞責",
+          "note": "识典古籍对勘（文事）：2 books: 寄傲山房塾課新增幼學故事瓊林, 較正幼學須知成語考；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -906,6 +927,13 @@
           "corrected": "鬱鬱",
           "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
           "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "谷水對山濤",
+          "corrected": "谷永對山濤",
+          "note": "识典古籍对勘（四 豪）：2 books: 分韵四言對偶啓蒙, 聲律發蒙；本库读法未见",
+          "date": "2026-12-20",
           "reviewer": "claude-fable-5-2"
         }
       ]
@@ -2704,6 +2732,363 @@
           "corrected": "幸臣",
           "note": "s2t over-conversion: wrong traditional character for the sense in context (2 occurrences); see docs/蒙学简转繁误转.md",
           "date": "2026-12-19",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "公矢魚與棠",
+          "corrected": "公矢魚于棠",
+          "note": "识典古籍对勘（臧僖伯諫觀魚）：8 books: 三傳辨疑, 古今圖書集成·戎政典, 古文釋義新編；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "從媵秦穆姬",
+          "corrected": "以媵秦穆姬",
+          "note": "识典古籍对勘（宮之奇諫假道）：6 books: P.Ch.2562春秋經傳集解；佛經殘片, 十三經解詁, 春秋左傳；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "豈有罪也",
+          "corrected": "豈其罪也",
+          "note": "识典古籍对勘（鄭子家告趙宣子）：3 books: 古文斫, 古文析義, 春秋左翼；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "膳宰不置餼",
+          "corrected": "膳宰不致餼",
+          "note": "识典古籍对勘（單子知陳必亡）：4 books: 古文世編, 四史鴻裁, 國語解；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "縣無旅舍",
+          "corrected": "縣無施舍",
+          "note": "识典古籍对勘（單子知陳必亡）：2 books: 國語解, 春秋臣傳；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "不亦嬪姓矣乎",
+          "corrected": "不亦瀆姓矣乎",
+          "note": "识典古籍对勘（單子知陳必亡）：4 books: 文章正宗, 文章正論, 經濟類編；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "堯能單均刑法以議民",
+          "corrected": "堯能單均刑法以儀民",
+          "note": "识典古籍对勘（展禽論祀爰居）：3 books: 六典通考, 國語解, 百家類纂；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "夏后氏禘黃帝面祖顓頊",
+          "corrected": "夏后氏禘黃帝而祖顓頊",
+          "note": "识典古籍对勘（展禽論祀爰居）：3 books: 國語, 春秋臣傳, 止齋先生文集；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "所以爲民質也",
+          "corrected": "所以爲明質也",
+          "note": "识典古籍对勘（展禽論祀爰居）：2 books: 左粹類纂, 經濟類編；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "已不知而犯之",
+          "corrected": "已不知而祀之",
+          "note": "识典古籍对勘（展禽論祀爰居）：3 books: 古今圖書集成·庶徵典, 四書圖史合攷, 太平御覽；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "使潔奉鐕郊之粢盛",
+          "corrected": "使潔奉禘郊之粢盛",
+          "note": "识典古籍对勘（敬姜論勞逸）：4 books: 古今圖書集成·歲功典, 古香齋鑒賞袖珍叢書十種, 左粹類纂；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "季之使而反",
+          "corrected": "季子使而反",
+          "note": "识典古籍对勘（吳子使札來聘）：3 books: 十三經解詁, 古文世編, 古文觀止；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "出於嶽鄙",
+          "corrected": "出於野鄙",
+          "note": "识典古籍对勘（齊宣王見顏斶）：5 books: 戰國策, 戰國策校注, 新鐫焦太史匯選中原文獻；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "異哉新聞",
+          "corrected": "異哉所聞",
+          "note": "识典古籍对勘（高祖功臣侯者年表）：2 books: 古文世編, 史記；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "江南出棻",
+          "corrected": "江南出柟",
+          "note": "识典古籍对勘（貨殖列傳序）：4 books: 古論玄箸, 史記, 新鐫焦太史匯選中原文獻；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "博土議之",
+          "corrected": "博士議之",
+          "note": "识典古籍对勘（文帝議佐百姓詔）：3 books: 全上古三代秦漢三國六朝文 全漢文, 增入諸儒議論杜氏通典詳節, 大事記解題；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "夏不得避署熱",
+          "corrected": "夏不得避暑熱",
+          "note": "识典古籍对勘（論貴粟疏）：5 books: 廣文選, 群書考索, 荒政要覽；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "尚覆被水旱之災",
+          "corrected": "尚復被水旱之災",
+          "note": "识典古籍对勘（論貴粟疏）：4 books: 文獻通考纂, 漢書纂, 翰海；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "轍復苟活",
+          "corrected": "輒復苟活",
+          "note": "识典古籍对勘（答蘇武書）：2 books: 山曉閣重訂昭明文選, 文選章句；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "做囚人不勝痛",
+          "corrected": "故囚人不勝痛",
+          "note": "识典古籍对勘（尚德緩刑書）：3 books: 文壇列俎, 文獻通考, 荆川先生右編；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "奉先帝之成業",
+          "corrected": "奉先君之成業",
+          "note": "识典古籍对勘（爲徐敬業討武曌檄）：2 books: 古文觀止, 淵鑑類函；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "豈在多乎",
+          "corrected": "其在多乎",
+          "note": "识典古籍对勘（弔古戰場文）：7 books: 京板新增注釋古文大全, 增評補注古文真寶校本, 小窗艷紀；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "荼毒生民",
+          "corrected": "荼毒生靈",
+          "note": "识典古籍对勘（弔古戰場文）：5 books: 京板新增注釋古文大全, 古文世編, 古文觀止；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "寤寐見之",
+          "corrected": "寢寐見之",
+          "note": "识典古籍对勘（弔古戰場文）：5 books: 京板新增注釋古文大全, 古文世編, 文翰類選大成；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "屢不得志於有司",
+          "corrected": "連不得志於有司",
+          "note": "识典古籍对勘（送董邵南遊河北序）：5 books: 五百家注昌黎文集, 名賢氏族言行類稿, 文章軌範；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "卜日以受使者",
+          "corrected": "卜日以授使者",
+          "note": "识典古籍对勘（送石處士序）：3 books: 古文瀆編, 唐宋八家鈔, 新鐫焦太史彙選中原文獻；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "宵則沫浴",
+          "corrected": "宵則沐浴",
+          "note": "识典古籍对勘（送石處士序）：3 books: 新刊迂齋先生標注崇古文訣, 新編古今事文類聚, 朱文公校昌黎先生文集；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "無昧於諂言",
+          "corrected": "無味於諂言",
+          "note": "识典古籍对勘（送石處士序）：3 books: 古文世編, 唐宋八大家古文, 增補文章軌範評林；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "安能空其郡邪",
+          "corrected": "安能空其羣邪",
+          "note": "识典古籍对勘（送溫處士赴河陽軍序）：4 books: 古今合璧事類備要, 古文觀止, 文章類選；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "使者妄稱以應之乎",
+          "corrected": "使者妄稱以應之耳",
+          "note": "识典古籍对勘（祭十二郎文）：5 books: 全唐文, 古文觀止, 文翰類選大成；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "會羣工",
+          "corrected": "會衆工",
+          "note": "识典古籍对勘（梓人傳）：10 books: 京本校正音釋唐柳先生集, 古文析義, 唐宋八家文讀本；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "不能自保",
+          "corrected": "不能相保",
+          "note": "识典古籍对勘（朋黨論）：3 books: 八代文鈔, 古今圖書集成·學行典, 續資治通鑒長編；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "欲求輝",
+          "corrected": "欲求暉",
+          "note": "识典古籍对勘（豐樂亭記）：4 books: 古今合璧事類備要, 御定駢字類編, 文體明辯；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "而故老皆無在也",
+          "corrected": "而故老皆無在者",
+          "note": "识典古籍对勘（豐樂亭記）：3 books: 寰宇通志, 御定駢字類編, 文章辨體；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "而卓然其不配者",
+          "corrected": "而卓然其不朽者",
+          "note": "识典古籍对勘（祭石曼卿文）：3 books: 古文觀止, 唐宋十大家全集錄, 新鐫重訂增補名文珠璣；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "晉習文公之餘威",
+          "corrected": "晉襲文公之餘威",
+          "note": "识典古籍对勘（管仲論）：4 books: 古今人物論, 古文世編, 古文觀止；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "春而條桑",
+          "corrected": "春爾條桑",
+          "note": "识典古籍对勘（張益州畫像記）：5 books: 八代文鈔, 唐宋八大家文鈔, 崇古文訣；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "而天子不以察",
+          "corrected": "而天子不之察",
+          "note": "识典古籍对勘（晁錯論）：4 books: 古文觀止, 彙鍥注釋三蘇文苑, 文體明辯；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "而遣天子以其至危",
+          "corrected": "而遺天子以其至危",
+          "note": "识典古籍对勘（晁錯論）：2 books: 三蘇先生文集, 文壇列俎；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "錯已身任其危",
+          "corrected": "錯以身任其危",
+          "note": "识典古籍对勘（晁錯論）：3 books: 三余堂古文觀止, 三蘇先生文集, 合刻韓柳歐蘇四家名文雋；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "詔拜公昌黎伯",
+          "corrected": "詔封公昌黎伯",
+          "note": "识典古籍对勘（潮州韓文公廟碑）：2 books: 三蘇先生文粹, 昌黎先生全集；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "可謂進苦口之樂石",
+          "corrected": "可謂進苦口之藥石",
+          "note": "识典古籍对勘（乞校正陸贄奏議進御札子）：4 books: 三蘇先生文集, 尚論編, 歷代文選；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "而弊山東之諸侯",
+          "corrected": "而蔽山東之諸侯",
+          "note": "识典古籍对勘（六國論）：4 books: 三蘇文盛, 六家文略十二卷附六家始末一卷, 唐宋八大家集選；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "稍削析之而分其勢",
+          "corrected": "稍剖析之而分其勢",
+          "note": "识典古籍对勘（深慮論）：6 books: 山曉閣選明文全集, 明文海, 浙學宗傳；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "不能扶危爲未亂之先",
+          "corrected": "不能扶危於未亂之先",
+          "note": "识典古籍对勘（豫讓論）：2 books: 山曉閣選明文全集, 遜志齋集；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "路門之內爲內朝",
+          "corrected": "路門之內曰內朝",
+          "note": "识典古籍对勘（親政篇）：3 books: 古文觀止, 新刻皇明經世要略, 皇明經濟文錄；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "聽政而視路寢",
+          "corrected": "聽政而適路寢",
+          "note": "识典古籍对勘（親政篇）：3 books: 山曉閣選明文全集, 皇明名臣經濟錄, 皇明經濟文錄；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "胡爲乎吾昨望見爾容蹙然",
+          "corrected": "烏爲乎吾昨望見爾容蹙然",
+          "note": "识典古籍对勘（瘞旅文）：2 books: 新鐫重訂增補名文珠璣, 明文霱；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "然吾何能違心乎",
+          "corrected": "然吾何能爲心乎",
+          "note": "识典古籍对勘（瘞旅文）：6 books: 古文觀止, 明文在, 皇明文則；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "聞者亦心許交贊之",
+          "corrected": "聞者亦心計交贊之",
+          "note": "识典古籍对勘（報劉一丈書）：4 books: 古文析義, 國朝名公翰藻, 文致；本库读法未见",
+          "date": "2026-12-20",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "忽呼石簣",
+          "corrected": "急呼石簣",
+          "note": "识典古籍对勘（徐文長傳）：4 books: 三先生逸書, 四聲猿, 徐文長文集；本库读法未见",
+          "date": "2026-12-20",
           "reviewer": "claude-fable-5-2"
         }
       ]
