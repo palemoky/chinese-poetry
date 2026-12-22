@@ -7700,6 +7700,41 @@
           "note": "其后一条即《南吕/玉交枝》「贪杯无厌」，识典古籍《杨东来先生批评西游记》卷五作「南呂玉交枝」，「寄生草」是多出的空标题",
           "date": "2026-12-22",
           "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "蔡邕的父母掣相保庇",
+          "corrected": "蔡邕的父母望相保庇",
+          "note": "Collation with 识典古籍 (3 books: 三先生合評元本琵琶記, 琵琶記, 重校琵琶記); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-22",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "建奇功收伏了两夏",
+          "corrected": "建奇功收伏了西夏",
+          "note": "Collation with 识典古籍 (3 books: 古雜劇（一）, 新鐫古今名劇柳枝集二十六種, 雜劇選（上）); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-22",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "番做了孤踪兔穴",
+          "corrected": "番做了狐踪兔穴",
+          "note": "Collation with 识典古籍 (3 books: 一笠菴北詞廣正譜, 北詞廣正譜, 朝野新聲太平樂府); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-22",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "那时求价待沽堵",
+          "corrected": "那时求价待沽诸",
+          "note": "Collation with 识典古籍 (3 books: [新編]南詞定律, 新刻王狀元荆釵記, 新定九宮大成南北宮詞譜); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-22",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "如玉殿嫦娥",
+          "corrected": "如月殿嫦娥",
+          "note": "Collation with 识典古籍 (4 books: 李卓吾先生批點西廂記真本, 西廂記, 詳校元本西廂記); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-22",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
