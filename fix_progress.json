@@ -7735,6 +7735,20 @@
           "note": "Collation with 识典古籍 (4 books: 李卓吾先生批點西廂記真本, 西廂記, 詳校元本西廂記); dataset reading attested in none of the retrieved books",
           "date": "2026-12-22",
           "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "《关于王独赴单刀会》",
+          "corrected": "《关大王独赴单刀会》",
+          "note": "识典古籍对勘（《宦门子弟错立身》#305：《永樂大典》《永樂大典戲文三種》作「關大王」），本库读法未见",
+          "date": "2026-12-22",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "《泣麟悲风》",
+          "corrected": "《泣麟悲凤》",
+          "note": "识典古籍对勘（王实甫《西厢记》第二本 #4745：《西廂記》《新校注古本西廂記》《繡刻演劇六十種》等四部作「泣麟悲鳳」），本库读法未见",
+          "date": "2026-12-22",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
