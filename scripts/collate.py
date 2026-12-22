@@ -4,7 +4,7 @@
 为不给识典古籍造成压力，检索分多次、多日完成（每次 --limit 若干条），进度可随时中断与续跑。
 完整说明见 docs/宋词对勘.md。
 
-  python3 scripts/collate.py plan    --dir 宋词 --work ~/.cache/chinese-poetry/songci
+  python3 scripts/collate.py plan    --dir 宋词 --work ~/.cache/chinese-poetry/songci   # [--match poet.tang] [--sample 200 --seed 1]
   node   scripts/shidian/search.mjs  <work>/queries.json <work>/results.jsonl --limit 1200
   python3 scripts/collate.py analyze --work <work> --applied docs/宋词对勘.applied.json   # 只判定检索已全部完成的作品
   # 审核 <work>/review.tsv 的 decision 列（accept / reject / 自填正确句子）
@@ -107,7 +107,7 @@ def cmd_plan(args):
     os.makedirs(args.work, exist_ok=True)
     poems, queries = [], []
     for rel in cs.iter_files():
-        if rel.split(os.sep)[0] != args.dir:
+        if rel.split(os.sep)[0] != args.dir or (args.match and args.match not in os.path.basename(rel)):
             continue
         for idx, it, lines in cs.iter_poems(rel):
             sents = cs.sentences(lines)
@@ -121,6 +121,11 @@ def cmd_plan(args):
             poems.append(dict(file=rel, idx=idx, author=it.get('author'), title=it.get('rhythmic') or it.get('title'),
                               sents=sents, queries=qs))
             queries.extend(qs)
+    if args.sample and args.sample < len(poems):   # 抽样试跑：先估计错字率，再决定是否全量检索
+        import random
+        keep = set(random.Random(args.seed).sample(range(len(poems)), args.sample))
+        poems = [p for i, p in enumerate(poems) if i in keep]
+        queries = [q for p in poems for q in p['queries']]
     queries = list(dict.fromkeys(queries))       # 保持作品顺序，便于按作品逐批完成
     json.dump(poems, open(os.path.join(args.work, 'poems.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     json.dump(queries, open(os.path.join(args.work, 'queries.json'), 'w', encoding='utf-8'), ensure_ascii=False)
@@ -317,6 +322,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     p = sub.add_parser('plan'); p.add_argument('--dir', required=True); p.add_argument('--work', required=True)
+    p.add_argument('--match', help='只取文件名含此串的文件，如 poet.tang')
+    p.add_argument('--sample', type=int, help='随机抽取 N 首（试跑用）'); p.add_argument('--seed', type=int, default=1)
     p = sub.add_parser('analyze'); p.add_argument('--work', required=True); p.add_argument('--applied')
     p = sub.add_parser('apply'); p.add_argument('--work', required=True); p.add_argument('--applied')
     p.add_argument('--reviewer', required=True); p.add_argument('--date', required=True)
