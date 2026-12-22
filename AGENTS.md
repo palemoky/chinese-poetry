@@ -10,6 +10,8 @@ Community task: systematically review all JSON poetry files and fix typos and ga
 
 ---
 
+> **Status (2026-12-23):** every in-scope file has been through the per-file review below (Steps 1–2), so the script in Step 1 now prints `Pending: 0`. Remaining work goes through the batch tools in **Step 3b** and the open items listed in `docs/` (`人工复核清单.tsv`, the `*对勘.md` progress tables). Steps 1–2 still apply when new data files are added, and Step 2's rules apply to every fix however it is found.
+
 ### Step 1 — Find the next 5 files to review
 
 Files are processed in **priority order**: known-issue files first, then alphabetically by path.
