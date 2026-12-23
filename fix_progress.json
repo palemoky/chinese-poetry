@@ -5,8 +5,8 @@
     "total_files": 375,
     "reviewed": 688,
     "clean": 142,
-    "fixed": 182,
-    "needs_review": 51,
+    "fixed": 193,
+    "needs_review": 40,
     "out_of_scope": 313,
     "in_scope_files": 375
   },
@@ -8000,8 +8000,10 @@
         },
         {
           "original": "鬓云偏、□鬆未整，凤钗斜坠",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「笼」 supported by only 1 book on 识典古籍 (《方是閒居士小稿》卷下); not filled"
+          "corrected": "鬓云偏、笼鬆未整，凤钗斜坠",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《方是閒居士小稿》卷下); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 刘学箕《贺新郎》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "聊寄幽悰",
@@ -9480,7 +9482,7 @@
     "全唐诗/poet.song.146000.json": {
       "date": "2026-10-06",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "伍符□屬他人手，歷歷空",
@@ -9494,8 +9496,10 @@
         },
         {
           "original": "向千年，又見神州□□索。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「暗戎」 supported by only 1 book on 识典古籍 (《平庵悔稿》卷三); not filled"
+          "corrected": "向千年，又見神州暗戎索。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《平庵悔稿》卷三); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 項安世《次韻鄂州吳少保南樓》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "  \"僞王亂領出深穀，長史捷布登前墀",
@@ -10443,8 +10447,10 @@
       "fixes": [
         {
           "original": "間草屋無樵爨，一□□□有野花。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「簇疏籬」 supported by only 1 book on 识典古籍 (《康節先生击壤集》康節先生擊壤集卷第五); not filled"
+          "corrected": "間草屋無樵爨，一簇疏籬有野花。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《康節先生击壤集》康節先生擊壤集卷第五); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 邵雍《秋日》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "唯有□風一杯酒，憶君□",
@@ -10453,13 +10459,17 @@
         },
         {
           "original": "禮樂不□□□□，詩書自可造形論",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「妨通性命」 supported by only 1 book on 识典古籍 (《康節先生击壤集》康節先生擊壤集卷第三); not filled"
+          "corrected": "禮樂不妨通性命，詩書自可造形論",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《康節先生击壤集》康節先生擊壤集卷第三); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 邵雍《和人語道吟》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "已斑，繆稱仙術有□□。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「神丹」 supported by only 1 book on 识典古籍 (《康節先生击壤集》康節先生擊壤集卷第三); not filled"
+          "corrected": "已斑，繆稱仙術有神丹。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《康節先生击壤集》康節先生擊壤集卷第三); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 邵雍《六下歲吟》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10484,12 +10494,14 @@
     "全唐诗/poet.song.222000.json": {
       "date": "2026-10-04",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "德意慰羣生，曾未□年政已成。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「三」 supported by only 1 book on 识典古籍 (《稼村類稿》稼村類稿卷一); not filled"
+          "corrected": "德意慰羣生，曾未三年政已成。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《稼村類稿》稼村類稿卷一); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 王義山《餞張宣慰三首  其一》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10525,18 +10537,24 @@
         },
         {
           "original": "兩從事□聊相諗，會取一般",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「送」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷十七“七言律詩”); not filled"
+          "corrected": "兩從事送聊相諗，會取一般",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷十七“七言律詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《送酒與元春兄》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "是雖壻玉□堪抱，南望雲山淚",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「孫」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十一“七言律詩”); not filled"
+          "corrected": "是雖壻玉孫堪抱，南望雲山淚",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十一“七言律詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《送女清適甯海胡氏回次韻弟觀浄慈詩寫情》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "慚愧珍羞□初度，忽忘門戶是",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「貺」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十一“七言律詩”); not filled"
+          "corrected": "慚愧珍羞貺初度，忽忘門戶是",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十一“七言律詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《次韻胡景參制機見壽二首  其二》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "瘦□悽惻來東野，妙墨",
@@ -10545,48 +10563,66 @@
         },
         {
           "original": "兩屋清風交□影，一團和氣壽家",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「樹」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十二“七言律詩”); not filled"
+          "corrected": "兩屋清風交樹影，一團和氣壽家",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十二“七言律詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《次韻姪溥偶成》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "手分教雨□鄰庠，咫尺何分明",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「灑」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十二“七言律詩”); not filled"
+          "corrected": "手分教雨灑鄰庠，咫尺何分明",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十二“七言律詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《送李仲實官郡學任滿歸餘姚》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "自緣友□勤相遜，可是詩懷",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「誼」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十三“七言律詩”); not filled"
+          "corrected": "自緣友誼勤相遜，可是詩懷",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十三“七言律詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《段縣尉以兄約齋二詩求和因次韻》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "書積非易□，難欺是蒼旻。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「事」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十五“五言古詩”); not filled"
+          "corrected": "書積非易事，難欺是蒼旻。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十五“五言古詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《用前人示諸兒韻》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "顧今□相遠，矛頭苟餔歠",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「各」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十五“五言古詩”); not filled"
+          "corrected": "顧今各相遠，矛頭苟餔歠",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十五“五言古詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《次韻瀹留避地有書欲歸因用前韻示之》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "虛誕彼異端，我□異於斯。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「則」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十六“五言古詩”); not filled"
+          "corrected": "虛誕彼異端，我則異於斯。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十六“五言古詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《敬賦虛齋孫君容膝》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "一則萬條□，靜者動蓍龜。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「貫」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十六“五言古詩”); not filled"
+          "corrected": "一則萬條貫，靜者動蓍龜。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十六“五言古詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《敬賦虛齋孫君容膝》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "布衣惜如錦，□染濯不去。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「污」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷二十九“五言古詩”); not filled"
+          "corrected": "布衣惜如錦，污染濯不去。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷二十九“五言古詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《笑笑一篇代簡答王之朝》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "猶遺簪□舊，血慟北風前。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「屨」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷九十“挽辭”); not filled"
+          "corrected": "猶遺簪屨舊，血慟北風前。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷九十“挽辭”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳著《挽少保王平章二首  其二》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "身曾五□貴，心自一鷗閒。",
@@ -10731,12 +10767,14 @@
     "全唐诗/poet.song.233000.json": {
       "date": "2026-10-04",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "不徒□此君之佳色，又能",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「識」 supported by only 1 book on 识典古籍 (《桐江續集》桐江續集卷二十七); not filled"
+          "corrected": "不徒識此君之佳色，又能",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《桐江續集》桐江續集卷二十七); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 方回《題答祿章瑞淨香亭》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10773,12 +10811,14 @@
     "全唐诗/poet.song.237000.json": {
       "date": "2026-10-04",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "更深河漢淡，砧□出籬落。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「杵」 supported by only 1 book on 识典古籍 (《廬山集》廬山集卷一“五言古詩”); not filled"
+          "corrected": "更深河漢淡，砧杵出籬落。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《廬山集》廬山集卷一“五言古詩”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 董嗣杲《夜泊富池》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "author: 宋蒲壽宬",
@@ -10909,12 +10949,14 @@
     "全唐诗/poet.song.243000.json": {
       "date": "2026-10-04",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "洗心□有義方易，閒氣須",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「幸」 supported by only 1 book on 识典古籍 (《石堂先生遺集》卷十七); not filled"
+          "corrected": "洗心幸有義方易，閒氣須",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《石堂先生遺集》卷十七); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陳普《和答友人》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11548,12 +11590,14 @@
     "全唐诗/poet.song.50000.json": {
       "date": "2026-10-06",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "何事青□正雙鬂，擬將漁釣",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「絲」 supported by only 1 book on 识典古籍 (《西塘集》西塘集卷九); not filled"
+          "corrected": "何事青絲正雙鬂，擬將漁釣",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《西塘集》西塘集卷九); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 鄭俠《次韻杜幕春日》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "[lacuna marker] 囗 ×13",
@@ -11642,7 +11686,7 @@
     "全唐诗/poet.song.69000.json": {
       "date": "2026-10-04",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "先生家□餘玉粒，粉以爲餅",
@@ -11651,13 +11695,17 @@
         },
         {
           "original": "問學□經濟，豈不慰高情",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「展」 supported by only 1 book on 识典古籍 (《道鄉集》道鄉集卷四); not filled"
+          "corrected": "問學展經濟，豈不慰高情",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《道鄉集》道鄉集卷四); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 鄒浩《送榮子邕宰新鄭》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "得渾沌，有口不復□□開。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「輕爲」 supported by only 1 book on 识典古籍 (《道鄉集》道鄉集卷四); not filled"
+          "corrected": "得渾沌，有口不復輕爲開。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《道鄉集》道鄉集卷四); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 鄒浩《次韻和成老謝何伯震》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11864,17 +11912,21 @@
     "全唐诗/poet.song.91000.json": {
       "date": "2026-10-04",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "密逕留陰□□竹，敗畦藏雨鬬蛙",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「鎖苔」 supported by only 1 book on 识典古籍 (《東萊先生詩集》卷第一); not filled"
+          "corrected": "密逕留陰鎖苔竹，敗畦藏雨鬬蛙",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《東萊先生詩集》卷第一); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 呂本中《陰》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "莫合人千里，丹鳳□□天一涯。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「愁看」 supported by only 1 book on 识典古籍 (《東萊先生詩集》卷一); not filled"
+          "corrected": "莫合人千里，丹鳳愁看天一涯。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《東萊先生詩集》卷一); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 呂本中《陰》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "二廣二矩及甄",
@@ -17302,12 +17354,14 @@
     "全唐诗/poet.tang.45000.json": {
       "date": "2026-10-06",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "霜椑如蜜裹，□□似鹽苞。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「風栗」 supported by only 1 book on 识典古籍 (《禪月集》禪月集卷十“五言律詩三十一首”); not filled"
+          "corrected": "霜椑如蜜裹，風栗似鹽苞。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《禪月集》禪月集卷十“五言律詩三十一首”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 貫休《桐江閑居作十二首 八》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "一雨發萌芽",
@@ -23657,7 +23711,7 @@
     "宋词/ci.song.15000.json": {
       "date": "2026-11-01",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "但け然、黄庭境界",
@@ -23696,8 +23750,10 @@
         },
         {
           "original": "好看莱衣□舞处，尽羡一门三",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「偕」 supported by only 1 book on 识典古籍 (《秋崖集》秋崖集卷十六); not filled"
+          "corrected": "好看莱衣偕舞处，尽羡一门三",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《秋崖集》秋崖集卷十六); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 方岳《百字谣・念奴娇》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "百年无恙",
@@ -24070,13 +24126,17 @@
         },
         {
           "original": "梅魂蕙魄，素馨□长，酴醿请避。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「推」 supported by only 1 book on 识典古籍 (《和清真詞》和清真詞一卷); not filled"
+          "corrected": "梅魂蕙魄，素馨推长，酴醿请避。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《和清真詞》和清真詞一卷); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 杨泽民《水龙吟》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "要得培□，神皋根本。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「根」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷三十九“詞”); not filled"
+          "corrected": "要得培根，神皋根本。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《本堂集》本堂集卷三十九“詞”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 陈著《宝鼎现》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "又续、可是无情，□相送、短长亭路。",
@@ -24085,8 +24145,10 @@
         },
         {
           "original": "碧鬓□斜花欲颤，轻盈莲",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「影」 supported by only 1 book on 识典古籍 (《稼村類稿》稼村類稿卷三十); not filled"
+          "corrected": "碧鬓影斜花欲颤，轻盈莲",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《稼村類稿》稼村類稿卷三十); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 王义山《乐语》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "，六鳌驾浪，幻境□西湖。",
@@ -24479,13 +24541,17 @@
         },
         {
           "original": "多□不是无才气，文时",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「少」 supported by only 1 book on 识典古籍 (《須溪集》須溪集卷八宋劉辰翁撰); not filled"
+          "corrected": "多少不是无才气，文时",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《須溪集》須溪集卷八宋劉辰翁撰); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 刘辰翁《促拍丑奴儿》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "缩首□天坠地，极力虞渊",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「杞」 supported by only 1 book on 识典古籍 (《玉斗山人集》玉斗山人集卷三); not filled"
+          "corrected": "缩首杞天坠地，极力虞渊",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《玉斗山人集》玉斗山人集卷三); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 王奕《水调歌头》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "疑是□龙穿王气，遗恨六",
@@ -25423,8 +25489,10 @@
         },
         {
           "original": "未散娇云轻□鬓，欲融轻雪乍凝",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「亸」 supported by only 1 book on 识典古籍 (《和清真詞》和清真詞“瑞龍吟”); not filled"
+          "corrected": "未散娇云轻亸鬓，欲融轻雪乍凝",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《和清真詞》和清真詞“瑞龍吟”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 方千里《浣溪沙》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "卷地江流",
@@ -26162,8 +26230,10 @@
         },
         {
           "original": "当□敛双蛾。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「座」 supported by only 1 book on 识典古籍 (《晁无咎詞》晁无咎詞卷六“永遇樂”); not filled"
+          "corrected": "当座敛双蛾。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《晁无咎詞》晁无咎詞卷六“永遇樂”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 晁补之《菩萨蛮》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "云母屏风",
@@ -26373,8 +26443,10 @@
         },
         {
           "original": "一望平林，□□花相映",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「淡荡」 supported by only 1 book on 识典古籍 (《初寮詞》初寮詞“又”); not filled"
+          "corrected": "一望平林，淡荡花相映",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《初寮詞》初寮詞“又”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 王安中《蝶恋花》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "绿蓑冲瞑□，艇子摇双桨。",
@@ -26788,7 +26860,7 @@
     "宋词/ci.song.7000.json": {
       "date": "2026-11-01",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "有妙人携手，け然归路凌风。",
@@ -26832,18 +26904,24 @@
         },
         {
           "original": "鬓云侧畔□眉角。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「蛾」 supported by only 1 book on 识典古籍 (《逃禪詞》逃禪詞“水龍吟”); not filled"
+          "corrected": "鬓云侧畔蛾眉角。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《逃禪詞》逃禪詞“水龍吟”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 杨无咎《醉落魄・一斛珠》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "总扶携□手，嬉游鼓腹，顿",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「拍」 supported by only 1 book on 识典古籍 (《逃禪詞》逃禪詞“水龍吟”); not filled"
+          "corrected": "总扶携拍手，嬉游鼓腹，顿",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《逃禪詞》逃禪詞“水龍吟”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 杨无咎《瑞鹤仙》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "笑、频挥玉麈，共□金壶。",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「挈」 supported by only 1 book on 识典古籍 (《逃禪詞》逃禪詞“水龍吟”); not filled"
+          "corrected": "笑、频挥玉麈，共挈金壶。",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《逃禪詞》逃禪詞“水龍吟”); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 杨无咎《雨中花・夜行船》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "身寄南州",
@@ -27088,8 +27166,10 @@
         },
         {
           "original": "从教□，尊前有客，拍手",
-          "corrected": null,
-          "note": "needs_review: lacuna □ — candidate 「㸔」 supported by only 1 book on 识典古籍 (《歸愚詞》歸愚詞); not filled"
+          "corrected": "从教看，尊前有客，拍手",
+          "note": "lacuna □ filled from the author's own collection on 识典古籍 (《歸愚詞》歸愚詞); single book, accepted under the 本集 rule (AGENTS.md Step 3b) — 葛立方《满庭芳》",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         },
         {
           "original": "耽玩意□□。",
