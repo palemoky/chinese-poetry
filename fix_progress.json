@@ -3954,11 +3954,6 @@
           "note": "kana/bopomofo garble ㄋ → 啅; 识典古籍 (/zh/): 《類聚名賢樂府群玉》卷之一 reads 「怪從人啅噪放狂乖」 (3 hit(s))"
         },
         {
-          "original": "儿ㄋ七七。",
-          "corrected": null,
-          "note": "needs_review: kana/bopomofo garble ㄋ; no matching passage found on 识典古籍 (shidianguji.com)"
-        },
-        {
           "original": "合掂，一个泥窝窝ㄏ破合添。",
           "corrected": null,
           "note": "needs_review: kana/bopomofo garble ㄏ; no matching passage found on 识典古籍 (shidianguji.com)"
@@ -7943,6 +7938,13 @@
           "original": "蛮夷拱手米皈顺",
           "corrected": "蛮夷拱手来皈顺",
           "note": "徐田臣《杀狗记》西地锦（#1942）形近错字 米→来；识典古籍《繡刻演劇六十種》《殺狗記》皆作「蠻夷拱手來皈順」，本库读法无古籍",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "绿头鸭黄莺儿ㄋ七七",
+          "corrected": "绿头鸭黄莺儿啅七七",
+          "note": "bopomofo garble ㄋ → 啅 (non-GB2312); 马致远《尾》, 识典古籍《梨園按試樂府新聲》卷上（元刊曲选）, one book — accepted because the candidate is outside GB2312 as the garble rule predicts and the source is a Yuan edition",
           "date": "2026-12-23",
           "reviewer": "claude-fable-5-2"
         }
