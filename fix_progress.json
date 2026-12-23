@@ -11658,6 +11658,13 @@
           "original": "豐凶繫□詳，望歲走牲玉。",
           "corrected": null,
           "note": "needs_review: lacuna □ — candidate 「小」 supported by only 1 book on 识典古籍 (《群書校補》卷七十八); not filled"
+        },
+        {
+          "original": "青山將白髮",
+          "corrected": "青衫將白髮",
+          "note": "Collation with 识典古籍 (2 books: 宛丘先生文集, 群書校補); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -12129,6 +12136,13 @@
           "note": "Variant spellings of one poet unified with the authors.tang.json entry that has a biography: simplified chars in traditional text (韩愈、權德舆), 劉义 → 劉叉 (义/叉 look-alike; the same 怨詩 is 劉叉《古怨》 in 《御定全唐詩》卷三九五, 识典古籍), variant glyphs (東方虯/虬、楊淩/凌、劉皁/皂、歐陽袞/衮、羅袞/衮), and the 僧/釋 prefix used in the 樂府 卷 (僧貫休 → 貫休 etc.). The bio-less duplicate author entries were removed.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "方晉喻宣",
+          "corrected": "方晉踰宣",
+          "note": "Collation with 识典古籍 (4 books: 古今圖書集成·禮儀典, 唐詩所, 唐詩類苑); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -18350,6 +18364,13 @@
           "note": "Group headers (e.g. 「過王濬墓（二首）」 followed by 「過王濬墓（二首） 一」「二」) whose only paragraph was 「。」; the poems are the following records. Later record indices shift.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "熟視今人嘔",
+          "corrected": "熟視令人嘔",
+          "note": "Collation with 识典古籍 (2 books: 全上古三代秦漢三國六朝文 全隋文, 古香齋鑒賞袖珍叢書十種); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },

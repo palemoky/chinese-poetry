@@ -1,0 +1,138 @@
+# 全唐诗（poet.tang.*）对勘：分批检索识典古籍、分析，并上传审核表；每轮结束自动触发下一轮。说明见 docs/全唐诗对勘.md。
+# 检索结果缓存（work 目录）通过 actions/cache 在各次运行之间延续；审核与写回由人在本地完成。
+# 没有定时触发：第一次手动运行（Actions 页面 Run workflow，或 gh workflow run collate-tangshi.yml），之后首尾相接自己跑完。
+name: Collate 全唐诗
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "本次检索条数（每条约 6 秒；超过 2000 条可能超出 4 小时时限）"
+        default: "2000"
+
+concurrency:
+  group: collate-shidian # 同一时间只运行一次，避免并发访问识典古籍
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: write # 本轮结束后触发下一轮（见最后一步）
+
+env:
+  W: /home/runner/collate-work # 放在仓库外：检索结果缓存会有数百 MB
+  APPLIED: docs/全唐诗对勘.applied.json
+  DOC: docs/全唐诗对勘.md
+
+jobs:
+  collate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: scripts/shidian/package-lock.json
+
+      - name: Install dependencies
+        run: |
+          pip install opencc-python-reimplemented
+          cd scripts/shidian && npm ci && npx playwright install --with-deps chromium
+
+      - name: Restore work directory
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.W }}
+          key: collate-tangshi-${{ github.run_id }}
+          restore-keys: collate-tangshi-
+
+      # 每次按当前数据重新生成检索计划：已写回的修正会反映到句子里，检索结果按检索词复用
+      - name: Plan
+        run: python3 scripts/collate.py plan --dir 全唐诗 --match poet.tang --work "$W"
+
+      - name: Search 识典古籍
+        shell: bash # 带 pipefail：检索失败时不被 tee 掩盖
+        run: node scripts/shidian/search.mjs "$W/queries.json" "$W/results.jsonl" --limit "${{ inputs.limit || '2000' }}" | tee "$RUNNER_TEMP/search.log"
+
+      - name: Analyze
+        run: |
+          python3 scripts/collate.py analyze --work "$W" --applied "$APPLIED"
+          cp "$DOC" "$RUNNER_TEMP/doc.md"
+          {
+            echo '## 全唐诗对勘进度'
+            python3 scripts/collate.py report --work "$W" --applied "$APPLIED" --doc "$RUNNER_TEMP/doc.md" --date "$(TZ=Asia/Shanghai date +%F)"
+            echo
+            echo "待审核疑似错字：$(($(wc -l < "$W/review.tsv") - 1)) 处，见 artifact \`collate-tangshi-review\`。"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # 放在 Analyze 之后，才能把它生成的 variant_map.json 一并缓存（否则每次重新下载 Unihan）；
+      # 检索中途失败或超时也保存已取得的结果，下次从断点继续
+      - name: Save work directory
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.W }}
+          key: collate-tangshi-${{ github.run_id }}
+
+      - name: Upload review table
+        uses: actions/upload-artifact@v7
+        with:
+          name: collate-tangshi-review
+          path: |
+            ${{ env.W }}/review.tsv
+            ${{ env.W }}/state.json
+            ${{ env.W }}/plan.json
+          retention-days: 90
+
+      # 审核时要复查全部检索片段，所以检索结果也要取得回来；Actions 缓存 7 天不用就会被清掉
+      - name: Upload search results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: collate-tangshi-results
+          path: ${{ env.W }}/results.jsonl
+          retention-days: 90
+          overwrite: true
+
+      # 首尾相接：还有没检索的就立刻触发下一轮，不设定时。
+      # 新的一轮在 concurrency 组里排队，等本轮结束才开始。三种情况不触发，所以会自己停：
+      #   - 本轮已把剩余的跑完（个别始终检索不出的条目，手动再触发一次重试）；
+      #   - 已有一轮在排队，由它接着跑；
+      #   - 本轮成功不到一半：search.mjs 对单条失败只记录不报错，被限流时不能接着猛跑。
+      - name: Trigger next run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT: ${{ inputs.limit || '2000' }}
+        run: |
+          next=$(python3 - <<'PY'
+          import json, os, re
+          log = open(os.path.join(os.environ['RUNNER_TEMP'], 'search.log'), encoding='utf-8').read()
+          m = re.search(r'(\d+) already done, (\d+) remaining, running (\d+) now', log)
+          before, remaining, running = map(int, m.groups())
+          ok = set()
+          for line in open(os.path.join(os.environ['W'], 'results.jsonl'), encoding='utf-8'):
+              if line.strip():
+                  r = json.loads(line)
+                  if not r.get('err') and '生成语料表格并进行分析' in (r.get('text') or ''):
+                      ok.add(r['q'])
+          gained = len(ok) - before
+          print(f'remaining={remaining} running={running} gained={gained}', file=__import__('sys').stderr)
+          print('yes' if remaining > running and gained * 2 >= running else 'no')
+          PY
+          )
+          # 已有一轮在排队时由它接着跑：concurrency 组只保留一个排队的运行，再触发会把它取消掉
+          waiting=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow collate-tangshi.yml -L 20 --json status \
+            --jq '[.[] | select(.status == "pending" or .status == "queued" or .status == "waiting" or .status == "requested")] | length')
+          echo "waiting=$waiting"
+          if [ "$next" = yes ] && [ "$waiting" -gt 0 ]; then
+            echo "已有一轮在排队，不重复触发。"
+          elif [ "$next" = yes ]; then
+            gh workflow run collate-tangshi.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME" -f limit="$LIMIT"
+          else
+            echo "不再触发下一轮（已跑完，或本轮成功率过低）。"
+          fi
