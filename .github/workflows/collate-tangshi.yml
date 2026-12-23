@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: "本次检索条数（每条约 6 秒；超过 2000 条可能超出 4 小时时限）"
+        description: "本次检索条数上限（每条约 7 秒；检索满 210 分钟会提前收尾，剩下的留给下一轮）"
         default: "2000"
 
 concurrency:
@@ -57,7 +57,9 @@ jobs:
 
       - name: Search 识典古籍
         shell: bash # 带 pipefail：检索失败时不被 tee 掩盖
-        run: node scripts/shidian/search.mjs "$W/queries.json" "$W/results.jsonl" --limit "${{ inputs.limit || '2000' }}" | tee "$RUNNER_TEMP/search.log"
+        # --minutes 210：到点正常收尾，给后面的分析、上传、触发下一轮留出时间。
+        # 作业一旦撞上 240 分钟时限被取消，后面的步骤全部跳过，接力就断了（2026-12-23 第一轮即如此）。
+        run: node scripts/shidian/search.mjs "$W/queries.json" "$W/results.jsonl" --limit "${{ inputs.limit || '2000' }}" --minutes 210 | tee "$RUNNER_TEMP/search.log"
 
       - name: Analyze
         run: |
@@ -114,6 +116,9 @@ jobs:
           log = open(os.path.join(os.environ['RUNNER_TEMP'], 'search.log'), encoding='utf-8').read()
           m = re.search(r'(\d+) already done, (\d+) remaining, running (\d+) now', log)
           before, remaining, running = map(int, m.groups())
+          f = re.search(r'finished (\d+)', log)  # 到时间预算提前收尾时，实际检索数少于计划数
+          if f:
+              running = int(f.group(1))
           ok = set()
           for line in open(os.path.join(os.environ['W'], 'results.jsonl'), encoding='utf-8'):
               if line.strip():
