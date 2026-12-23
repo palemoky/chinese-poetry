@@ -223,7 +223,8 @@ def check_shi(rel, idx, it, lines, report):
     for i, s in enumerate(sents):
         if abs(len(s) - main) == 1 and not LEGIT_ODD.search(s):
             report('shi_line_length', rel, idx, it, s,
-                   detail=f'{main}言诗中出现 {len(s)} 字句')
+                   detail=f'{main}言诗中出现 {len(s)} 字句',
+                   ctx=dict(main=main, prev=sents[i - 1] if i else '', next=sents[i + 1] if i + 1 < len(sents) else ''))
 
 
 def ci_tune(it):
@@ -289,7 +290,7 @@ def main():
 
     findings = []
 
-    def report(kind, rel, idx, it, text, token=None, detail=None):
+    def report(kind, rel, idx, it, text, token=None, detail=None, ctx=None):   # ctx 供 shidian.py build 用
         findings.append({'check': kind, 'file': rel, 'index': idx, 'poem': label(it),
                          'text': text, 'token': token, 'detail': detail})
 
