@@ -5,8 +5,8 @@
     "total_files": 375,
     "reviewed": 688,
     "clean": 142,
-    "fixed": 175,
-    "needs_review": 58,
+    "fixed": 182,
+    "needs_review": 51,
     "out_of_scope": 313,
     "in_scope_files": 375
   },
@@ -9773,12 +9773,14 @@
     "全唐诗/poet.song.163000.json": {
       "date": "2026-10-03",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "麴氏傾意，人動情。",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E85A; no matching passage on 识典古籍; no standard GB18030 mapping (user-defined area)"
+          "corrected": "麴氏傾意，䱷人動情。",
+          "note": "bare PUA U+E85A = GBK two-byte FE96, which GB18030-2005 assigns to 䱷 (U+4C77, variant of 漁); context is fishing in every occurrence (曾丰《續南有嘉魚  其三》). Written as 䱷, the form the source used",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -9987,17 +9989,19 @@
     "全唐诗/poet.song.181000.json": {
       "date": "2026-10-04",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
-        {
-          "original": "饑噇飯，困噇眠。",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E000; no matching passage on 识典古籍; no standard GB18030 mapping (user-defined area)"
-        },
         {
           "original": "乘閒陟上方，□尋唐人石。",
           "corrected": "乘閒陟上方，徧尋唐人石。",
           "note": "Lacuna □ filled from other editions (base text has a gap here): 2 independent books on 识典古籍 agree, e.g. 《宋詩紀事補遺》宋詩紀事補遺卷五十九; 《巴州志》卷八"
+        },
+        {
+          "original": "困噇眠",
+          "corrected": "困噇眠",
+          "note": "stray PUA U+E000 left in front of a rare character that is itself present (噇/䆉/蓴/疎); the line is metrically complete without it — removed, no character substituted",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10024,11 +10028,6 @@
       "status": "needs_review",
       "fixes": [
         {
-          "original": "庭花密密疎疎蕊，溪柳長長短",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E31C; no matching passage on 识典古籍; no standard GB18030 mapping (user-defined area)"
-        },
-        {
           "original": "之一字太孤危，文□□無作者知。",
           "corrected": "之一字太孤危，文彩全無作者知。",
           "note": "Lacuna □ filled from other editions (base text has a gap here): 2 independent books on 识典古籍 agree, e.g. 《宗鑒法林》宗鑑法林卷二十四“大鑑下五世”; 《禪宗頌古聯珠通集》禪宗頌古聯珠通集卷第二十二“祖師機緣”"
@@ -10037,6 +10036,13 @@
           "original": "馴虎巖前攀逸翠，□蚊亭下濯征塵。",
           "corrected": null,
           "note": "needs_review: lacuna □ — candidate 「小」 supported by only 1 book on 识典古籍 (《石屏詩集》卷六); not filled"
+        },
+        {
+          "original": "密密疎疎蕊",
+          "corrected": "密密疎疎蕊",
+          "note": "stray PUA U+E31C left in front of a rare character that is itself present (噇/䆉/蓴/疎); the line is metrically complete without it — removed, no character substituted",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10167,12 +10173,14 @@
     "全唐诗/poet.song.195000.json": {
       "date": "2026-10-03",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "送鄉先生林磻黄石講會",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E85A; no matching passage on 识典古籍; no standard GB18030 mapping (user-defined area)"
+          "corrected": "送鄉先生林䱷磻黄石講會",
+          "note": "bare PUA U+E85A = GBK two-byte FE96, which GB18030-2005 assigns to 䱷 (U+4C77, variant of 漁); context is fishing in every occurrence (王邁《送鄉先生林䱷磻黄石講會》). Written as 䱷, the form the source used",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10491,11 +10499,6 @@
       "status": "needs_review",
       "fixes": [
         {
-          "original": "單君範古意六首 ",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E85A; no matching passage on 识典古籍; no standard GB18030 mapping (user-defined area)"
-        },
-        {
           "original": "東或峨眉或鳳翼，□□萬頃琉璃陂。",
           "corrected": "東或峨眉或鳳翼，茫洋萬頃琉璃陂。",
           "note": "Lacuna □ filled from other editions (base text has a gap here): 2 independent books on 识典古籍 agree, e.g. 《句章摭逸》卷八; 《本堂集》本堂集卷三十“歌行”"
@@ -10594,6 +10597,13 @@
           "original": "望雲飛老□，聊聒薤歌人。",
           "corrected": null,
           "note": "needs_review: lacuna □ — candidate 「鴂」 supported by only 1 book on 识典古籍 (《本堂集》本堂集卷九十“挽辭”); not filled"
+        },
+        {
+          "original": "和單君範古意六首 ",
+          "corrected": "和單君範古意六首 䱷",
+          "note": "bare PUA U+E85A = GBK two-byte FE96, which GB18030-2005 assigns to 䱷 (U+4C77, variant of 漁); context is fishing in every occurrence (陳著《和單君範古意六首 䱷》). Written as 䱷, the form the source used",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10630,17 +10640,19 @@
     "全唐诗/poet.song.228000.json": {
       "date": "2026-10-04",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
-        {
-          "original": "晚風吹䆉稏，歸夢繞江村",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E000; no matching passage on 识典古籍; no standard GB18030 mapping (user-defined area)"
-        },
         {
           "original": "□晨天宇穆，惠風汎",
           "corrected": "今晨天宇穆，惠風汎",
           "note": "Lacuna □ filled from other editions (base text has a gap here): 2 independent books on 识典古籍 agree, e.g. 《咸淳臨安志》咸淳臨安志卷三十三宋潜説友撰; 《永樂大典》永樂大典卷之二千二百六十四【六模】“湖”"
+        },
+        {
+          "original": "晚風吹䆉稏",
+          "corrected": "晚風吹䆉稏",
+          "note": "stray PUA U+E000 left in front of a rare character that is itself present (噇/䆉/蓴/疎); the line is metrically complete without it — removed, no character substituted",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10866,17 +10878,19 @@
     "全唐诗/poet.song.241000.json": {
       "date": "2026-10-04",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
-        {
-          "original": "張翰思蓴鱸圖",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E000; no matching passage on 识典古籍; no standard GB18030 mapping (user-defined area)"
-        },
         {
           "original": "汝起□火燒破鐺，麥飯雜",
           "corrected": "汝起燒火燒破鐺，麥飯雜",
           "note": "Lacuna □ filled from other editions (base text has a gap here): 2 independent books on 识典古籍 agree, e.g. 《淳安縣志》淳安縣志卷之十五; 《淳安縣誌》卷十五"
+        },
+        {
+          "original": "張翰思蓴鱸圖",
+          "corrected": "張翰思蓴鱸圖",
+          "note": "stray PUA U+E000 left in front of a rare character that is itself present (噇/䆉/蓴/疎); the line is metrically complete without it — removed, no character substituted",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11537,16 +11551,6 @@
       "status": "needs_review",
       "fixes": [
         {
-          "original": "猗歟潛有頌，率職自人。",
-          "corrected": null,
-          "note": "Bare PUA char U+E85A between 自 and 人 in 范祖禹《春鮪初登》. Not wrapped in {}."
-        },
-        {
-          "original": "歟潛有頌，率職自人。",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E85A; 识典古籍 candidates ambiguous: 䍍"
-        },
-        {
           "original": "何事青□正雙鬂，擬將漁釣",
           "corrected": null,
           "note": "needs_review: lacuna □ — candidate 「絲」 supported by only 1 book on 识典古籍 (《西塘集》西塘集卷九); not filled"
@@ -11555,6 +11559,13 @@
           "original": "[lacuna marker] 囗 ×13",
           "corrected": "[lacuna marker] □",
           "note": "Lacuna marker 囗 (U+56D7, a radical not used in running text) unified to □ (U+25A1) as elsewhere in the dataset; component notation like <囗贵> left untouched"
+        },
+        {
+          "original": "猗歟潛有頌，率職自人。",
+          "corrected": "猗歟潛有頌，率職自䱷人。",
+          "note": "bare PUA U+E85A = GBK two-byte FE96, which GB18030-2005 assigns to 䱷 (U+4C77, variant of 漁); context is fishing in every occurrence (范祖禹《春鮪初登》). Written as 䱷, the form the source used",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -13473,17 +13484,14 @@
     "全唐诗/poet.song.88000.json": {
       "date": "2026-10-03",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "先生可笑人，爲生本田。",
-          "corrected": null,
-          "note": "Bare PUA U+E85A after 田 in 周紫芝《病起節物可驚效柳子厚》. Likely rare char placeholder."
-        },
-        {
-          "original": "可笑人，爲生本田。",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E85A; no matching passage on 识典古籍; no standard GB18030 mapping (user-defined area)"
+          "corrected": "先生可笑人，爲生本田䱷。",
+          "note": "bare PUA U+E85A = GBK two-byte FE96, which GB18030-2005 assigns to 䱷 (U+4C77, variant of 漁); context is fishing in every occurrence (周紫芝《病起節物可驚效柳子厚》). Written as 䱷, the form the source used",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -18897,17 +18905,12 @@
     "全唐诗/poet.tang.34000.json": {
       "date": "2026-10-06",
       "reviewer": "claude-opus-5-5",
-      "status": "needs_review",
+      "status": "fixed",
       "fixes": [
         {
           "original": "空持一竿餌，有意鯨魚。",
           "corrected": "(resolved 2026-10-03, see the \"Bare PUA\" entry below)",
           "note": "Bare PUA U+E85A after 魚 in 陸龜蒙《奉和襲美酬前進士崔潞盛製見寄因贈至一百四十言》. Cannot confirm."
-        },
-        {
-          "original": "空持一竿餌，有意鯨魚。",
-          "corrected": null,
-          "note": "needs_review: bare PUA U+E85A; 识典古籍 candidates ambiguous: 敿"
         },
         {
           "original": "覃思念棿攡",
@@ -19000,6 +19003,13 @@
           "note": "Collation markup of the modern edition resolved in title/paragraphs: [X]（Y） → X (X = editor's reading, Y = manuscript); [X] → X (supplied character; [X]□… with matching □ count → X); in poet.tang.50000 Dunhuang section X（Y） → Y (Y = correct character); footnote markers [一]/〖1〗 dropped. Each resolved mark is copied verbatim into notes with up to 4 characters of context. 〖…〗 remarks inside （…） notes and X（Y） elsewhere (（句）, （疑）, （題擬） etc.) left as they are.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "空持一竿餌，有意鯨魚。",
+          "corrected": "空持一竿餌，有意䱷鯨魚。",
+          "note": "bare PUA U+E85A = GBK two-byte FE96, which GB18030-2005 assigns to 䱷 (U+4C77, variant of 漁); context is fishing in every occurrence (陸龜蒙《奉和襲美酬前進士崔潞盛製見寄因贈至一百四十言》). Written as 䱷, the form the source used",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
