@@ -7840,6 +7840,111 @@
           "note": "标题待人工 #4913（改前下标）：《新刊元本蔡伯喈琵琶记》卷上、《重校琵琶记》卷一、《蔡中郎忠孝传》卷一、陈眉公批评本等；首句各本多作「宋玉多才」，本库「才多」保留",
           "date": "2026-12-23",
           "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "千里关山劳梦魄",
+          "corrected": "千里关山劳梦魂",
+          "note": "Collation with 识典古籍 (2 books: 元曲選, 元曲選一百種); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "奉国泰民清",
+          "corrected": "幸国泰民清",
+          "note": "Collation with 识典古籍 (2 books: 殺狗記, 繡刻演劇六十種); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "旺息怒嗔",
+          "corrected": "且息怒嗔",
+          "note": "Collation with 识典古籍 (5 books: 南詞新譜, 南音三籟, 吳歈萃雅); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "他道是特钦丹招",
+          "corrected": "他道是特钦丹诏",
+          "note": "Collation with 识典古籍 (2 books: 新鐫古今大雅北宮詞紀, 詞林摘艷); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "争奈母亲侧半",
+          "corrected": "争奈母亲侧坐",
+          "note": "Collation with 识典古籍 (2 books: 新定宗北歸音, 西廂記); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "上京马醉扶扫",
+          "corrected": "上京马醉扶归",
+          "note": "Collation with 识典古籍 (2 books: 朝野新聲太平樂府, 雍熙樂府); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "萝绕绿窗初睡起",
+          "corrected": "梦绕绿窗初睡起",
+          "note": "Collation with 识典古籍 (2 books: 新刊張小山北曲聯樂府, 樂府群珠); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "洒斟金潋滟",
+          "corrected": "酒斟金潋滟",
+          "note": "Collation with 识典古籍 (2 books: 元曲選一百種, 古名家雜劇（上）); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "问效鹣鹣",
+          "corrected": "同效鹣鹣",
+          "note": "Collation with 识典古籍 (2 books: 古本荆釵記, 繡刻演劇六十種); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "你深也紧避在房檐下",
+          "corrected": "夜深也紧避在房檐下",
+          "note": "Collation with 识典古籍 (2 books: 元曲選, 雜劇選（上）); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "可又早红牙声歇在梧桐上",
+          "corrected": "可又早红牙声歇在梧桐下",
+          "note": "Collation with 识典古籍 (2 books: 元曲選, 古雜劇); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "波家私如败云风乱卷",
+          "corrected": "泼家私如败云风乱卷",
+          "note": "Collation with 识典古籍 (2 books: 元曲選, 元曲選一百種); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "谁敢说慌",
+          "corrected": "谁敢说谎",
+          "note": "Collation with 识典古籍 (2 books: 元曲選, 元曲選一百種); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "金蝉也无处牺",
+          "corrected": "金蝉也无处栖",
+          "note": "Collation with 识典古籍 (2 books: 元曲選, 元曲選一百種); dataset reading attested in none of the retrieved books",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "蛮夷拱手米皈顺",
+          "corrected": "蛮夷拱手来皈顺",
+          "note": "徐田臣《杀狗记》西地锦（#1942）形近错字 米→来；识典古籍《繡刻演劇六十種》《殺狗記》皆作「蠻夷拱手來皈順」，本库读法无古籍",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
