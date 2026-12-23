@@ -4,8 +4,8 @@
   "stats": {
     "total_files": 375,
     "reviewed": 688,
-    "clean": 143,
-    "fixed": 174,
+    "clean": 142,
+    "fixed": 175,
     "needs_review": 58,
     "out_of_scope": 313,
     "in_scope_files": 375
@@ -9033,6 +9033,13 @@
           "original": "變化終□測，神仙未易論。",
           "corrected": "變化終難測，神仙未易論。",
           "note": "Lacuna □ filled from other editions (base text has a gap here): 3 independent books on 识典古籍 agree, e.g. 《增定廬山志》卷十一; 《增定廬山志》卷十三"
+        },
+        {
+          "original": "ff。",
+          "corrected": "",
+          "note": "encoding residue (ASCII \"f\"/\"ff\" left where the source had brackets); removed, no poem text changed; 梁周翰《句 其三》: residue-only paragraph deleted",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -9316,6 +9323,13 @@
           "original": "拂拭坐空巖，□□□□琰。",
           "corrected": null,
           "note": "needs_review: lacuna □ — candidate 「摩挲觀翠」 supported by only 1 book on 识典古籍 (《蜀中廣記》卷二十五); not filled"
+        },
+        {
+          "original": "《誠齋集》卷一一四《詩話》ff。",
+          "corrected": "《誠齋集》卷一一四《詩話》。",
+          "note": "encoding residue (ASCII \"f\"/\"ff\" left where the source had brackets); removed, no poem text changed; 蕭德藻《句 其一》 source note",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10668,6 +10682,13 @@
           "original": "胡不見廬山三峽水",
           "corrected": "胡不見廬山三峽水",
           "note": "Line-length anomaly checked: irregular line is attested as-is in 3 books on 识典古籍 (《新編方輿勝覽》, 《都官集》, 《青山集》); no change"
+        },
+        {
+          "original": "f。",
+          "corrected": "",
+          "note": "encoding residue (ASCII \"f\"/\"ff\" left where the source had brackets); removed, no poem text changed; 陶弼《句 其一六》: residue-only paragraph deleted",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10753,6 +10774,13 @@
           "note": "Same poet as the adjacent records with a biography: 劉摰 → 劉摯 (摰/摯 look-alike), 陈渊/吴龍翰 (simplified 陈、吴 in traditional text), 宋蒲壽宬 (dynasty prefixed to the name). The bio-less author entries were removed.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "《癸辛雜識》續集卷上ff。",
+          "corrected": "《癸辛雜識》續集卷上。",
+          "note": "encoding residue (ASCII \"f\"/\"ff\" left where the source had brackets); removed, no poem text changed; 周密《句 其一》 source note",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -21470,8 +21498,16 @@
     "四书五经/mengzi.json": {
       "date": "2026-06-26",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "見且猶1不得亟…」1. 猶 : 或作「由」。《孟子正義》作「由」。",
+          "corrected": "見且猶不得亟…」",
+          "note": "盡心上: footnote marker \"1\" and the footnote text (猶 或作「由」，《孟子正義》作「由」) had been pasted into the body; removed, reading 猶 kept",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "四书五经/zhongyong.json": {
       "date": "2026-06-26",
