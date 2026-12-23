@@ -4,8 +4,8 @@
   "stats": {
     "total_files": 375,
     "reviewed": 688,
-    "clean": 142,
-    "fixed": 193,
+    "clean": 135,
+    "fixed": 200,
     "needs_review": 40,
     "out_of_scope": 313,
     "in_scope_files": 375
@@ -8218,6 +8218,13 @@
           "note": "Merged from the stray file ci.song.2019y.json, which is removed. 识典古籍: 《詞綜》卷二二 (3 editions), 《詞潔》卷一, 《御選歷代詩餘》 read 「碧雲隱約紅霞」 (隐映 attested in none). Later indices in this file shift by 1; docs references remapped.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "青锁还应催当夕",
+          "corrected": "青锁还应催当夕",
+          "note": "[ci_pattern] attested as-is in 2 books on 识典古籍 (鶴山先生大全文集, 鶴山長短句); no change",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -8910,6 +8917,20 @@
           "note": "Collation with 识典古籍 (4 books: 唐宋諸賢絶妙詞選, 御定詞譜, 御選歷代詩餘); dataset reading attested in none of the retrieved books",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "回塘起波纹细",
+          "corrected": "回塘风起波纹细",
+          "note": "[ci_pattern] 回塘起波纹细 → 回塘风起波纹细; 识典古籍 (2 books, e.g. 文體明辯, 花間集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "菩萨蛮·回塘起波纹细",
+          "corrected": "菩萨蛮·回塘风起波纹细",
+          "note": "title carries the first line; same dropped 风 as the body (李珣《菩萨蛮》, 识典古籍《花間集》《文體明辯》)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -9071,6 +9092,13 @@
           "original": "是與不是，好看棬。",
           "corrected": "是與不是，好看棬䙡。",
           "note": "Bare PUA U+E841 → 䙡; 识典古籍 (/zh/): 《万松老人評唱天童覺和尚頌古從容庵録》卷上 reads 「是好看棬䙡似抑似揚」 (5 hit(s))"
+        },
+        {
+          "original": "秋風鞭馬衫藍",
+          "corrected": "秋風鞭馬衫挼藍",
+          "note": "[shi_line_length] 秋風鞭馬衫藍 → 秋風鞭馬衫挼藍; 识典古籍 (1 books, e.g. 栟櫚集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -9270,6 +9298,20 @@
           "original": "何邦實有此，但恐□舞皆凡姝。",
           "corrected": null,
           "note": "needs_review: lacuna □ — candidate 「短」 supported by only 1 book on 识典古籍 (《民國潼南縣志》潼南縣志卷六“藝文志第九下”); not filled"
+        },
+        {
+          "original": "愁儹卧如蠶眉",
+          "corrected": "愁儹卧蠶眉",
+          "note": "[shi_line_length] 愁儹卧如蠶眉 → 愁儹卧蠶眉; 识典古籍 (1 books, e.g. 梅溪集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "中喧或爭席席",
+          "corrected": "中喧或爭席",
+          "note": "[shi_line_length] 中喧或爭席席 → 中喧或爭席; 识典古籍 (1 books, e.g. 雲莊集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -9344,6 +9386,13 @@
           "original": "[lacuna marker] 囗 ×1",
           "corrected": "[lacuna marker] □",
           "note": "Lacuna marker 囗 (U+56D7, a radical not used in running text) unified to □ (U+25A1) as elsewhere in the dataset; component notation like <囗贵> left untouched"
+        },
+        {
+          "original": "又不見長頭賈都尉",
+          "corrected": "又不見長頭賈都尉",
+          "note": "[shi_line_length] attested as-is in 2 books on 识典古籍 (宋詩紀事, 崑山雜咏); no change",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10134,8 +10183,16 @@
     "全唐诗/poet.song.190000.json": {
       "date": "2026-06-26",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "民相資護關塞",
+          "corrected": "民相資護關塞固",
+          "note": "[shi_line_length] 民相資護關塞 → 民相資護關塞固; 识典古籍 (1 books, e.g. 鶴山集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "全唐诗/poet.song.191000.json": {
       "date": "2026-06-26",
@@ -10209,6 +10266,13 @@
           "original": "直筆遺青史，□磯鎖綠苔。",
           "corrected": "直筆遺青史，荒磯鎖綠苔。",
           "note": "Lacuna □ filled from other editions (base text has a gap here): 2 independent books on 识典古籍 agree, e.g. 《宋詩拾遺》宋詩拾遺卷二十三; 《鎮江府志》鎮江府志卷之五十三“藝文十”"
+        },
+        {
+          "original": "朝餐色䰐鬖鬖",
+          "corrected": "朝餐色䰐鬖",
+          "note": "[shi_line_length] 朝餐色䰐鬖鬖 → 朝餐色䰐鬖; 识典古籍 (1 books, e.g. 字溪集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10238,6 +10302,13 @@
           "original": "慈結北憂",
           "corrected": "慈結北堂憂",
           "note": "Line-length anomaly (5-char poem): missing char restored; 4 books on 识典古籍 read 「慈結北堂憂」 (e.g. 《宋元詩會》, 《宋詩紀事》, 《西崑詶唱集》), none read the dataset's version"
+        },
+        {
+          "original": "昭然聖誡",
+          "corrected": "昭然聖賢誡",
+          "note": "[shi_line_length] 昭然聖誡 → 昭然聖賢誡; 识典古籍 (1 books, e.g. 咸平集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10356,8 +10427,16 @@
     "全唐诗/poet.song.212000.json": {
       "date": "2026-06-26",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "獨有下松",
+          "corrected": "獨有崖下松",
+          "note": "[shi_line_length] 獨有下松 → 獨有崖下松; 识典古籍 (2 books, e.g. 江湖後集, 秋崖先生小槁)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "全唐诗/poet.song.213000.json": {
       "date": "2026-10-06",
@@ -10368,6 +10447,13 @@
           "original": "       \"白發竝相議，一斥踰三",
           "corrected": "       \"白髮竝相議，一斥踰三",
           "note": "Simplified→traditional conversion error: 白發 → 白髮 (context-checked; e.g. 斗 dipper/constellation, 髮 hair, 谷 valley, 后 sovereign/earth deity, 范/松 names & pine)"
+        },
+        {
+          "original": "長往見見何庳",
+          "corrected": "長往見何庳",
+          "note": "[shi_line_length] 長往見見何庳 → 長往見何庳; 识典古籍 (1 books, e.g. 耻堂存稿)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -10805,6 +10891,13 @@
           "original": "叢叢槲葉邊，身睨而視。",
           "corrected": "叢叢槲葉邊，㩳身睨而視。",
           "note": "Bare PUA U+E829 → 㩳; 识典古籍 (/zh/): 《佩韋齋集》佩韋齋集卷一“古詩” reads 「叢槲葉邊㩳身睨而視」 (4 hit(s))"
+        },
+        {
+          "original": "妝影摇漣甃遊",
+          "corrected": "妝影摇漣甃",
+          "note": "[shi_line_length] 妝影摇漣甃遊 → 妝影摇漣甃; 识典古籍 (1 books, e.g. 草窗韻語)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11161,6 +11254,13 @@
           "original": "徐步畫展廊修",
           "corrected": "徐步畫廊修",
           "note": "[shi_line_length] 徐步畫展廊修 → 徐步畫廊修; 识典古籍 (3 books, e.g. [民國]洋縣誌, 宋詩紀事)"
+        },
+        {
+          "original": "強者不凌凌弱",
+          "corrected": "強者不凌弱",
+          "note": "[shi_line_length] 強者不凌凌弱 → 強者不凌弱; 识典古籍 (1 books, e.g. 永樂大典)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11179,8 +11279,16 @@
     "全唐诗/poet.song.33000.json": {
       "date": "2026-06-26",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "相逢愛憂清景",
+          "corrected": "相逢愛清景",
+          "note": "[shi_line_length] 相逢愛憂清景 → 相逢愛清景; 识典古籍 (1 books, e.g. 祠部集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "全唐诗/poet.song.35000.json": {
       "date": "2026-10-06",
@@ -11203,8 +11311,16 @@
     "全唐诗/poet.song.37000.json": {
       "date": "2026-06-26",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "餖亦勞止",
+          "corrected": "飣餖亦勞止",
+          "note": "[shi_line_length] 餖亦勞止 → 飣餖亦勞止; 识典古籍 (2 books, e.g. 宋詩鈔, 節孝集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "全唐诗/poet.song.38000.json": {
       "date": "2026-10-04",
@@ -11222,6 +11338,13 @@
           "note": "Same poet as the adjacent records with a biography: 劉摰 → 劉摯 (摰/摯 look-alike), 陈渊/吴龍翰 (simplified 陈、吴 in traditional text), 宋蒲壽宬 (dynasty prefixed to the name). The bio-less author entries were removed.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "馬上衣彩彩涴塵土",
+          "corrected": "馬上衣彩涴塵土",
+          "note": "[shi_line_length] 馬上衣彩彩涴塵土 → 馬上衣彩涴塵土; 识典古籍 (1 books, e.g. 兩宋名賢小集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11276,6 +11399,13 @@
           "note": "Same poet as the adjacent records with a biography: 劉摰 → 劉摯 (摰/摯 look-alike), 陈渊/吴龍翰 (simplified 陈、吴 in traditional text), 宋蒲壽宬 (dynasty prefixed to the name). The bio-less author entries were removed.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "蕭蕭木已已拱",
+          "corrected": "蕭蕭木已拱",
+          "note": "[shi_line_length] 蕭蕭木已已拱 → 蕭蕭木已拱; 识典古籍 (1 books, e.g. 永樂大典)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11562,6 +11692,13 @@
           "original": "州，禰生何事來擨。",
           "corrected": "州，禰生何事來擨歈。",
           "note": "Bare PUA U+E802 → 歈; 识典古籍 (/zh/): 《青山集》卷一 reads 「何事來擨歈黄雲屯屯」 (1 hit(s))"
+        },
+        {
+          "original": "咄嗟胡乎",
+          "corrected": "咄嗟胡爲乎",
+          "note": "[shi_line_length] 咄嗟胡乎 → 咄嗟胡爲乎; 识典古籍 (1 books, e.g. 青山集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11584,6 +11721,20 @@
           "original": "疏捲檐花",
           "corrected": "疏簾捲檐花",
           "note": "Line-length anomaly (5-char poem): missing char restored; 2 books on 识典古籍 read 「疏簾捲檐花」 (e.g. 《【康熙】常熟縣志》, 《常昭合志》), none read the dataset's version"
+        },
+        {
+          "original": "嶇與天鄰",
+          "corrected": "崎嶇與天鄰",
+          "note": "[shi_line_length] 嶇與天鄰 → 崎嶇與天鄰; 识典古籍 (1 books, e.g. 清江三孔集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "嶇已巴東",
+          "corrected": "崎嶇已巴東",
+          "note": "[shi_line_length] 嶇已巴東 → 崎嶇已巴東; 识典古籍 (1 books, e.g. 清江三孔集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11610,6 +11761,13 @@
           "note": "bare PUA U+E85A = GBK two-byte FE96, which GB18030-2005 assigns to 䱷 (U+4C77, variant of 漁); context is fishing in every occurrence (范祖禹《春鮪初登》). Written as 䱷, the form the source used",
           "date": "2026-12-23",
           "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "嶇伴蠟屐",
+          "corrected": "崎嶇伴蠟屐",
+          "note": "[shi_line_length] 嶇伴蠟屐 → 崎嶇伴蠟屐; 识典古籍 (1 books, e.g. 清江三孔集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -11622,8 +11780,16 @@
     "全唐诗/poet.song.61000.json": {
       "date": "2026-06-26",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "鋤不敢闕",
+          "corrected": "鋤薙不敢闕",
+          "note": "[shi_line_length] 鋤不敢闕 → 鋤薙不敢闕; 识典古籍 (1 books, e.g. 潏水集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "全唐诗/poet.song.62000.json": {
       "date": "2026-06-26",
@@ -11731,8 +11897,23 @@
     "全唐诗/poet.song.71000.json": {
       "date": "2026-06-26",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "人勝有時天亦宜定",
+          "corrected": "人勝有時天亦定",
+          "note": "[shi_line_length] 人勝有時天亦宜定 → 人勝有時天亦定; 识典古籍 (2 books, e.g. 夔州府志, 宋詩紀事補遺)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "侏儒飽死死非締交",
+          "corrected": "侏儒飽死非締交",
+          "note": "[shi_line_length] 侏儒飽死死非締交 → 侏儒飽死非締交; 识典古籍 (1 books, e.g. 永樂大典)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "全唐诗/poet.song.72000.json": {
       "date": "2026-06-26",
@@ -12000,8 +12181,16 @@
     "全唐诗/poet.song.96000.json": {
       "date": "2026-06-26",
       "reviewer": "claude-sonnet-4-6",
-      "status": "clean",
-      "fixes": []
+      "status": "fixed",
+      "fixes": [
+        {
+          "original": "元從耳門得昧",
+          "corrected": "元從耳門得三昧",
+          "note": "[shi_line_length] 元從耳門得昧 → 元從耳門得三昧; 识典古籍 (1 books, e.g. 檆溪居士集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        }
+      ]
     },
     "全唐诗/poet.song.97000.json": {
       "date": "2026-06-26",
@@ -12063,6 +12252,34 @@
           "original": "[lacuna marker] 囗 ×2",
           "corrected": "[lacuna marker] □",
           "note": "Lacuna marker 囗 (U+56D7, a radical not used in running text) unified to □ (U+25A1) as elsewhere in the dataset; component notation like <囗贵> left untouched"
+        },
+        {
+          "original": "便登曲隸彔木",
+          "corrected": "便登曲彔木",
+          "note": "[shi_line_length] 便登曲隸彔木 → 便登曲彔木; 识典古籍 (1 books, e.g. 大慧普覺禪師語錄)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "盡諸毛孔無有有遺",
+          "corrected": "盡諸毛孔無有遺",
+          "note": "[shi_line_length] 盡諸毛孔無有有遺 → 盡諸毛孔無有遺; 识典古籍 (1 books, e.g. 大慧普覺禪師語錄)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "又如無熱寶池",
+          "corrected": "又如無熱大寶池",
+          "note": "[shi_line_length] 又如無熱寶池 → 又如無熱大寶池; 识典古籍 (1 books, e.g. 大慧普覺禪師語錄)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "妙喜便登曲收彔床",
+          "corrected": "妙喜便登曲彔床",
+          "note": "[shi_line_length] 妙喜便登曲收彔床 → 妙喜便登曲彔床; 识典古籍 (1 books, e.g. 大慧普覺禪師語錄)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -22534,6 +22751,13 @@
           "note": "Consecutive identical block of three 词 (same author, rhythmic and text); the repeated copy was removed. Later indices in this file shift by 3; references in docs/ (宋词对勘.applied.json, recheck tables, 人工复核清单) remapped.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "花久影吹笙",
+          "corrected": "花影吹笙",
+          "note": "[ci_pattern] 花久影吹笙 → 花影吹笙; 识典古籍 (1 books, e.g. 宋詞三百首)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -23726,6 +23950,13 @@
           "note": "Truncated author name: the non-GB2312 character was dropped on import. Evidence: 识典古籍《游宦紀聞》卷八, 《詞綜》卷十四「蘇泂雨中花」.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "翠荷斜领云堆",
+          "corrected": "翠荷斜亸领云堆",
+          "note": "[ci_pattern] 翠荷斜领云堆 → 翠荷斜亸领云堆; 识典古籍 (1 books, e.g. 竹齋詩餘)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -24092,6 +24323,20 @@
           "note": "Truncated author name: the non-GB2312 character was dropped on import. Evidence: 识典古籍《陽春白雪》卷七, 《詞綜》卷三一「樓槃霜天曉角」.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "困起半弯眉袖",
+          "corrected": "困起半弯眉印袖",
+          "note": "[ci_pattern] 困起半弯眉袖 → 困起半弯眉印袖; 识典古籍 (1 books, e.g. 梅屋詩餘)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "自养鸡豚腊里",
+          "corrected": "自养鸡豚烹腊里",
+          "note": "[ci_pattern] 自养鸡豚腊里 → 自养鸡豚烹腊里; 识典古籍 (2 books, e.g. 履齋先生遺集, 履齋遺稿)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -24502,6 +24747,13 @@
           "note": "Truncated author name: the non-GB2312 character was dropped on import. Evidence: 识典古籍「增：趙希𩇕霜天曉角姮娥戲劇」 (U+FFFD garble in the name); 全宋诗 also has 趙希𩇕.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "绮席春风十分",
+          "corrected": "绮席春风自十分",
+          "note": "[ci_pattern] 绮席春风十分 → 绮席春风自十分; 识典古籍 (1 books, e.g. 本堂集)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -24955,6 +25207,13 @@
           "note": "Truncated author name: the non-GB2312 character was dropped on import. Evidence: records between/after 黄廷璹 in the same block.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "庭宇正清和",
+          "corrected": "庭宇正清和",
+          "note": "[ci_pattern] attested as-is in 4 books on 识典古籍 (彊村叢書, 草窗詞, 蘋洲漁笛譜); no change",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -25296,6 +25555,13 @@
           "note": "Truncated author name: the non-GB2312 character was dropped on import. Evidence: 识典古籍《御選歷代詩餘》卷七六「莫崙」, 《古今圖書集成·歲功典》「摸魚兒 莫崙」.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "图书外",
+          "corrected": "图书外",
+          "note": "[ci_pattern] attested as-is in 3 books on 识典古籍 (新編事文類聚翰墨全書, 新編事文類聚翰墨全書甲集, 新編事文類聚翰墨大全); no change",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -25842,6 +26108,13 @@
           "note": "needs_review: 罗马数字乱码 ⅶ (U+2176)，与 ci.song.18000「釂琼ⅲ也」同类，原字应在 GB2312 之外；高伯达《鹧鸪天》，识典古籍检索「留取人间作女仙」「输与萧郎半月前」「骑鸾」均无此词，未补",
           "date": "2026-11-02",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "绛蜡攒宝炬",
+          "corrected": "绛蜡花攒宝炬",
+          "note": "[ci_pattern] 绛蜡攒宝炬 → 绛蜡花攒宝炬; 识典古籍 (2 books, e.g. 新編事文類聚翰墨全書甲集, 新編事文類聚翰墨大全)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -26875,6 +27148,13 @@
           "note": "typo 原 → 愿 (願 mis-simplified, same pattern as 楚辞 原遂推 → 愿遂推); 蔡伸《柳梢青·联璧寻春》「但愿年年，春风有信，人心长久」(《友古词》)",
           "date": "2026-12-19",
           "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "正是伤春时节",
+          "corrected": "正是伤春时节",
+          "note": "[ci_pattern] attested as-is in 2 books on 识典古籍 (漱玉詞, 花草稡編); no change",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -27167,6 +27447,27 @@
           "note": "Truncated author name: the non-GB2312 character was dropped on import. Evidence: 识典古籍《全芳備祖前集》卷二一, 《佩文齋廣群芳譜》「曾惇朝中措」; #657–658 follow 曾惇 #656 in the same block.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "岭外陇头处",
+          "corrected": "岭外陇头何处",
+          "note": "[ci_pattern] 岭外陇头处 → 岭外陇头何处; 识典古籍 (1 books, e.g. 逃禪詞)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "年迈衰残",
+          "corrected": "年迈衰残",
+          "note": "[ci_pattern] attested as-is in 2 books on 识典古籍 (梁溪漫志, 梁谿漫志); no change",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
+        },
+        {
+          "original": "凌霜犯雪",
+          "corrected": "凌霜犯雪",
+          "note": "[ci_pattern] attested as-is in 4 books on 识典古籍 (唐宋八家詞, 彊村叢書, 相山居士詞); no change",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -27567,6 +27868,13 @@
           "note": "Truncated author name: the non-GB2312 character was dropped on import. Evidence: 识典古籍《絶妙好詞箋》卷二「王嵎」 (both 词), 《御選歷代詩餘》.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "算来虚度怜宵",
+          "corrected": "算来虚度可怜宵",
+          "note": "[ci_pattern] 算来虚度怜宵 → 算来虚度可怜宵; 识典古籍 (1 books, e.g. 孏窟詞)",
+          "date": "2026-12-23",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },

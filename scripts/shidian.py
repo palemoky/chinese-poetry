@@ -84,7 +84,9 @@ def side(chars, n=6):
 
 
 def one_edit(a, b):
-    return cs.one_edit(a, b) or cs.one_edit(b, a)
+    """a、b 相差一字：其中一个删去一个字后等于另一个。"""
+    short, long_ = sorted((a, b), key=len)
+    return len(long_) == len(short) + 1 and any(long_[:k] + long_[k + 1:] == short for k in range(len(long_)))
 
 
 def load(rel):
