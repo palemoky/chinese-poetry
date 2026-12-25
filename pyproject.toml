@@ -33,4 +33,4 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["check_structure", "collate", "common", "data_loader", "recheck", "shidian", "twin_collate"]
+known-first-party = ["add_variants", "check_structure", "collate", "common", "data_loader", "recheck", "shidian", "twin_collate"]

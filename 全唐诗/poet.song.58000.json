@@ -1930,7 +1930,17 @@
             "西湖"
         ],
         "title": "冷泉",
-        "id": "a6c3f4fc-d504-4b8b-a3a9-466ebe7b04cb"
+        "id": "a6c3f4fc-d504-4b8b-a3a9-466ebe7b04cb",
+        "variants": [
+            {
+                "source": "千家诗",
+                "title": "冷泉亭",
+                "paragraphs": [
+                    "一泓清可沁詩脾，冷暖年來只自知。",
+                    "流出西湖載歌舞，回頭不似在山時。"
+                ]
+            }
+        ]
     },
     {
         "author": "樓光",

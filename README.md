@@ -1,6 +1,6 @@
 ## 本 Fork 的数据修正
 
-本仓库 fork 自 [chinese-poetry/chinese-poetry](https://github.com/chinese-poetry/chinese-poetry)。原数据爬取自网络，存在大量乱码、缺字与重复。本 fork 以古籍检索为证据做了系统性修正，并去掉了唐诗部分的重复数据（见下文「对使用者的影响」）；JSON 字段格式不变，只在部分唐诗记录上新增了 `prologue`；每一处改动都记录在 [`fix_progress.json`](fix_progress.json) 中（原文、改后、依据出处）。
+本仓库 fork 自 [chinese-poetry/chinese-poetry](https://github.com/chinese-poetry/chinese-poetry)。原数据爬取自网络，存在大量乱码、缺字与重复。本 fork 以古籍检索为证据做了系统性修正，并去掉了唐诗部分的重复数据（见下文「对使用者的影响」）；JSON 字段格式不变，只在部分唐诗记录上新增了 `prologue`（赏析）和 `variants`（通行选本的文字，见下文「为什么和课本不一样」）；每一处改动都记录在 [`fix_progress.json`](fix_progress.json) 中（原文、改后、依据出处）。
 
 ### 主要修改
 
@@ -18,6 +18,34 @@
 | 作者名                    | 34 处            | `赵必□` / `赵必��` → 赵必𤩪（四库本《覆瓿集》署名）                                                                                                                                                                                                                                                                                                 |
 
 另有 68 处看似字数不齐、或与通行本不同的诗句，经古籍核实为原貌（又一体、早期版本异文），**未作修改**。例如白居易《琵琶引》「枫叶荻花秋**索索**」是《全唐诗》与宋代文献的原文，通行的「秋瑟瑟」出自明清选本。
+
+### 为什么《静夜思》和课本不一样
+
+`全唐诗/poet.*` 保留《全唐诗》《全宋诗》底本的文字，它常常与课本、选本不同。最常被问到的是李白《静夜思》：
+
+| 出处 | 文字 | 在本库的位置 |
+| --- | --- | --- |
+| 《全唐诗》（《李太白文集》《乐府诗集》《万首唐人绝句》同） | 牀前**看**月光，疑是地上霜。舉頭望**山**月，低頭思故鄉。 | `全唐诗/poet.tang.8000.json` 的 `paragraphs` |
+| 《唐诗三百首》《千家诗》（课本所用） | 床前**明**月光，疑是地上霜。舉頭望**明**月，低頭思故鄉。 | `蒙学/tangshisanbaishou.json`、`蒙学/qianjiashi.json`，以及上面那条记录的 `variants` |
+
+两种都不是错字：「明月光」「望明月」见于《唐诗选》《唐诗三百首》等明清选本，后来成为通行的读法（出处据识典古籍检索）。本库不以通行本改底本，而是把选本的文字附在底本记录上：
+
+```json
+{
+  "author": "李白",
+  "title": "靜夜思",
+  "paragraphs": ["牀前看月光，疑是地上霜。", "舉頭望山月，低頭思故鄉。"],
+  "tags": ["唐诗三百首", "小学古诗", "…"],
+  "variants": [
+    { "source": "唐诗三百首", "title": "靜夜思", "paragraphs": ["床前明月光，疑是地上霜，", "舉頭望明月，低頭思故鄉。"] },
+    { "source": "千家诗", "title": "靜夜思", "paragraphs": ["牀前明月光，疑是地上霜。", "舉頭望明月，低頭思故鄉。"] }
+  ]
+}
+```
+
+- 想要课本上的文字：先看记录有没有 `variants`，有就取其中 `source` 为「唐诗三百首」或「千家诗」的 `paragraphs`，没有就用记录自己的 `paragraphs`（说明两处文字相同，或该诗不在这两部选本里）。
+- `variants` 只出现在选本与底本**文字不同**的记录上（238 条记录；《唐诗三百首》129 首、《千家诗》118 首），只是字形、标点、断行不同的不记。`source` 与 `tags` 里的选本名写法一致；`title`、`paragraphs` 原样取自 `蒙学/` 中的选本文件（含其中的「一作」校注）；选本署名与底本不同时另有 `author`（如《千家诗》把朱熹的诗题作程顥）。
+- 逐句的差异清单见 [`docs/通行本异文.tsv`](docs/通行本异文.tsv)，由 [`scripts/add_variants.py`](scripts/add_variants.py) 生成。它只说明两处文字不同，不判断孰是孰非。
 
 ### 修正原则
 
@@ -39,6 +67,7 @@
 - [`scripts/check_structure.py`](scripts/check_structure.py)：全库质检（乱码、缺字、诗句与词牌字数异常），只报告不修改。
 - [`scripts/twin_collate.py`](scripts/twin_collate.py)：选本（花间集、唐诗三百首、千家诗等）↔ 全唐诗 / 宋词 互校，一字之差以识典古籍判定，人工审核后写回；已审条目记在 [`docs/小合集互校.applied.json`](docs/小合集互校.applied.json)。
 - [`scripts/merge_anthologies.py`](scripts/merge_anthologies.py)：把唐诗选本并入全唐诗、删除重复（默认预演，`--apply` 写回）。
+- [`scripts/add_variants.py`](scripts/add_variants.py)：把《唐诗三百首》《千家诗》与全唐诗文字不同的作品记到全唐诗记录的 `variants` 字段，并生成 [`docs/通行本异文.tsv`](docs/通行本异文.tsv)（默认预演，`--apply` 写回；改动选本文件后重跑）。
 - [`scripts/shidian.py`](scripts/shidian.py)：以识典古籍批量检索为证据，生成审核表，人工确认后写回。
 - [`scripts/collate.py`](scripts/collate.py)：整部合集逐句与古籍对勘，由 GitHub Actions 定时分批运行。宋词对勘已完成，结果与方法见 [`docs/宋词对勘.md`](docs/宋词对勘.md)；元曲对勘进行中，见 [`docs/元曲对勘.md`](docs/元曲对勘.md)。
 - 参与修正请阅读 [`AGENTS.md`](AGENTS.md)（适用于人工与 AI 贡献者）。

@@ -120,9 +120,9 @@ Typo detection requires assessing your own confidence before acting. Apply the f
 
 You can name the work, author, and the correct line from your training data. Fix the character and cite the source in the `note` field.
 
-Example: a line reads "床前明月关" → you recognize 李白《静夜思》, the line is "床前明月光" in every edition. Fix it.
+Example: a line reads "白曰依山尽" → you recognize 王之涣《登鹳雀楼》, the line is "白日依山尽" in every edition. Fix it.
 
-**Textbook wording ≠ correct wording.** Many lines you "know" come from modern anthologies that changed the old text. 白居易《琵琶引》 reads "枫叶荻花秋**索索**" in 《全唐诗》 and Song-era sources (黄庭坚《山谷外集诗注》, 《舆地纪胜》); the familiar "秋瑟瑟" comes from Ming–Qing anthologies. That is an edition variant (异文), not a typo — do not change it. Fix only when the dataset's reading is attested in **no** edition; when in doubt, check 识典古籍 for older editions and mark `needs_review`.
+**Textbook wording ≠ correct wording.** Many lines you "know" come from modern anthologies that changed the old text. 白居易《琵琶引》 reads "枫叶荻花秋**索索**" in 《全唐诗》 and Song-era sources (黄庭坚《山谷外集诗注》, 《舆地纪胜》); the familiar "秋瑟瑟" comes from Ming–Qing anthologies. That is an edition variant (异文), not a typo — do not change it. Likewise 李白《静夜思》 is "牀前**看**月光…舉頭望**山**月" in 《全唐诗》 and the Song editions; "明月光/望明月" is the 《唐诗三百首》 text. Where an anthology in this repo (`蒙学/tangshisanbaishou.json`, `蒙学/qianjiashi.json`) reads differently from `全唐诗/poet.*`, the anthology text is kept on the 全唐诗 record in a `variants` field (see `scripts/add_variants.py`, list in `docs/通行本异文.tsv`) — never "correct" one side to match the other on that basis. Fix only when the dataset's reading is attested in **no** edition; when in doubt, check 识典古籍 for older editions and mark `needs_review`.
 
 **Tier 2 — Mark `needs_review`, do not fix**
 
@@ -178,6 +178,7 @@ Per-file review cannot scale to rare poems you do not recognize. These tools fix
 | `scripts/twin_collate.py` | Collate anthologies (花间集, 南唐, 唐诗三百首, 千家诗, 水墨唐诗) against the same poems in 全唐诗/宋词; one-char differences judged on 识典古籍, reviewed in `review.tsv`, closed items kept in `docs/小合集互校.applied.json`. Read its docstring for review lessons before deciding. |
 | `scripts/fix_simplified.py` | Replace simplified characters inside traditional poems (`全唐诗/poet.*`) from the curated `SIMPLIFIED_IN_TRAD` table in `check_structure.py`; dry-run by default, `--apply` writes back in the original JSON format and records every change in `docs/繁体混入简化字.tsv`. Already applied. |
 | `scripts/merge_anthologies.py` | Merge Tang anthologies into 全唐诗/poet.tang.* (tags + `prologue`) and drop poet.tang copies of 花间集/南唐 词; dry-run by default, `--apply` writes `docs/唐诗去重.tsv`. Already applied — rerun only if those files are re-imported. |
+| `scripts/add_variants.py` | Copy the anthology text (唐诗三百首, 千家诗 in `蒙学/`) onto the matching `全唐诗/poet.*` record as `variants: [{source, title, paragraphs[, author]}]` when the two differ in wording (not just glyphs, punctuation or line breaks), and write the differing sentences to `docs/通行本异文.tsv`. Body text is not touched. Rerunnable; **rerun with `--apply` after editing either anthology file** (`tests/test_variants.py` fails when the copies are stale). |
 | `scripts/shidian.py` + `scripts/shidian/search.mjs` | Evidence pipeline: `build` → search 识典古籍 → `analyze` → review `review.tsv` → `apply`. |
 | `scripts/common.py` | Shared helpers, not a command. Every `apply` writes through its `JsonPatch`, which changes one string at a given record and leaves the rest of the file byte-for-byte; use it for any new write-back instead of `str.replace` on the file text (the same line often occurs in several poems of one file). |
 
