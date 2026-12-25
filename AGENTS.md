@@ -179,9 +179,10 @@ Per-file review cannot scale to rare poems you do not recognize. These tools fix
 | `scripts/fix_simplified.py` | Replace simplified characters inside traditional poems (`全唐诗/poet.*`) from the curated `SIMPLIFIED_IN_TRAD` table in `check_structure.py`; dry-run by default, `--apply` writes back in the original JSON format and records every change in `docs/繁体混入简化字.tsv`. Already applied. |
 | `scripts/merge_anthologies.py` | Merge Tang anthologies into 全唐诗/poet.tang.* (tags + `prologue`) and drop poet.tang copies of 花间集/南唐 词; dry-run by default, `--apply` writes `docs/唐诗去重.tsv`. Already applied — rerun only if those files are re-imported. |
 | `scripts/shidian.py` + `scripts/shidian/search.mjs` | Evidence pipeline: `build` → search 识典古籍 → `analyze` → review `review.tsv` → `apply`. |
+| `scripts/common.py` | Shared helpers, not a command. Every `apply` writes through its `JsonPatch`, which changes one string at a given record and leaves the rest of the file byte-for-byte; use it for any new write-back instead of `str.replace` on the file text (the same line often occurs in several poems of one file). |
 
 ```bash
-pip install opencc-python-reimplemented
+pip install -r requirements.txt                  # or: uv sync (then prefix commands with `uv run`)
 (cd scripts/shidian && npm install && npx playwright install chromium)
 W=/tmp/sd_kana                                   # work dir — never inside the data directories
 python3 scripts/shidian.py build --check kana_bopomofo --work $W
@@ -190,6 +191,8 @@ python3 scripts/shidian.py analyze --work $W     # writes $W/review.tsv
 # review: decision column = accept / reject / verified / or type the correct text yourself
 python3 scripts/shidian.py apply --work $W --reviewer <model or handle> --date YYYY-MM-DD [--record-pending]
 ```
+
+After changing a script, run `pytest` and `ruff check` (both configured in `pyproject.toml`; CI runs them too). `tests/` covers the write-back and the judging functions — add a case when you fix a bug in them.
 
 Rules built into `analyze` (learned the hard way — keep them if you change it):
 - **Garbles almost always replaced a character outside GB2312.** Use this to rank candidates: non-GB2312 candidates first; a GB2312 candidate (often OCR noise) is accepted only with ≥2 books and ≥6 characters of matching context. Confirmed exceptions: 裔、綸、撲、峰、楹 — and edition variants such as 纤纤 vs 攕攕; flag these in the note.

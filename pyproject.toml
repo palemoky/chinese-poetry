@@ -17,7 +17,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["scripts"]
+pythonpath = ["scripts", "loader"]
 
 [tool.ruff]
 line-length = 140
@@ -33,4 +33,4 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["check_structure", "collate", "common", "recheck", "shidian", "twin_collate"]
+known-first-party = ["check_structure", "collate", "common", "data_loader", "recheck", "shidian", "twin_collate"]

@@ -11,12 +11,14 @@ on:
     paths:
       - '**.json'
       - 'scripts/check_structure.py'
+      - 'scripts/common.py'
       - 'scripts/check_baseline.json'
       - '.github/workflows/data-quality.yml'
   pull_request:
     paths:
       - '**.json'
       - 'scripts/check_structure.py'
+      - 'scripts/common.py'
       - 'scripts/check_baseline.json'
       - '.github/workflows/data-quality.yml'
 
