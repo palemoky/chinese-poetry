@@ -23,13 +23,13 @@ import os, json, re
 
 ROOT = os.path.dirname(os.path.abspath('fix_progress.json'))
 SKIP = {'author', 'rank', 'settings', '表面结构字', 'error', 'fix_progress'}
-SKIP_DIRS = {'loader', 'strains', 'images', 'rank', 'error', 'scripts', 'docs', '.git', '.claude', '.github'}  # 全唐诗/error is out of scope
+SKIP_DIRS = {'loader', 'strains', 'images', 'rank', 'error', 'scripts', 'docs', 'tests', 'node_modules'}  # 全唐诗/error is out of scope; dot-directories (.git, .venv, …) are skipped below
 CYRILLIC_GREEK = re.compile(r'[Ѐ-ӿͰ-Ͽ]')
 
 # Build full file list (alphabetical)
 all_files = []
 for dirpath, dirs, filenames in os.walk(ROOT):
-    dirs[:] = sorted([d for d in dirs if d not in SKIP_DIRS])
+    dirs[:] = sorted([d for d in dirs if d not in SKIP_DIRS and not d.startswith('.')])
     for f in sorted(filenames):
         if not f.endswith('.json') or any(s in f for s in SKIP):
             continue

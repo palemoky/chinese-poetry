@@ -77,6 +77,8 @@ def test_iter_files_skips_non_data(repo):
     repo.write('宋词/author.song.json', [])
     repo.write('全唐诗/error/poet.song.0.json', [])
     repo.write('docs/x.json', [])
+    repo.write('.venv/lib/site-packages/opencc/config/t2s.json', {})     # 虚拟环境里的 JSON 不是数据
+    repo.write('tests/fixture.json', [])
     repo.write('fix_progress.json', {})
     assert list(cs.iter_files()) == ['宋词/ci.song.0.json']
     assert list(cs.iter_author_tables()) == ['宋词/author.song.json']

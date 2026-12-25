@@ -34,7 +34,8 @@ import sys
 from common import HAN_RANGE, ROOT, read_json, write_json
 
 SKIP = {'author', 'rank', 'settings', '表面结构字', 'error', 'fix_progress'}
-SKIP_DIRS = {'loader', 'strains', 'images', 'rank', 'error', 'scripts', 'docs', '.git', '.claude', '.github'}
+# 以 . 开头的目录（.git、.venv、各种缓存）一律不扫，见 walk_files
+SKIP_DIRS = {'loader', 'strains', 'images', 'rank', 'error', 'scripts', 'docs', 'tests', 'node_modules'}
 
 SENT_SPLIT = re.compile(r'[，。！？；、,!?;：:]')
 NOTE = re.compile(r'（[^）]*）|\([^)]*\)')           # 夹注，如（一作……）
@@ -110,7 +111,7 @@ AUTHOR_TABLE = re.compile(r'(^|/)authors?\.[^/]*\.json$')   # 作者表：全唐
 def walk_files():
     """数据目录下的全部文件（相对路径），目录与文件名都按字典序。"""
     for dirpath, dirs, filenames in os.walk(ROOT):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
+        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS and not d.startswith('.'))
         for f in sorted(filenames):
             yield os.path.relpath(os.path.join(dirpath, f), ROOT)
 
