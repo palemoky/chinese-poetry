@@ -43,6 +43,32 @@ def test_script_conversion_follows_the_directory():
     assert sd.to_trad('全唐诗/poet.tang.0.json', '风') == '风'          # 繁体目录原样
     assert sd.to_dataset_script('宋词/ci.song.0.json', '風') == '风'
     assert sd.to_dataset_script('全唐诗/poet.tang.0.json', '風') == '風'
+    # 生僻字不转成基本平面之外的类推简化字，本库写 紞、殢、篘
+    assert sd.to_dataset_script('宋词/ci.song.0.json', '紞如三鼓，殢酒篘風') == '紞如三鼓，殢酒篘风'
+
+
+def test_snippets_parse_result_page():
+    page = ('页头 筛选项《不相干》\n' + sd.RESULT_MARKER + '\n'
+            '雲想衣裳花想容，春風拂檻露華濃。\n《李太白集》卷五，唐 李白\n'
+            '若非羣玉山頭見，會向瑤臺月下逢\n《唐詩品彙》卷四十七\n')
+    got = list(sd.snippets(page))
+    assert [(raw, book, src) for raw, _, book, src in got] == [
+        ('雲想衣裳花想容春風拂檻露華濃', '李太白集', '《李太白集》卷五'),
+        ('若非羣玉山頭見會向瑤臺月下逢', '唐詩品彙', '《唐詩品彙》卷四十七'),
+    ]
+    assert got[0][1] == '云想衣裳花想容春风拂槛露华浓'
+    assert all(len(raw) == len(norm) for raw, norm, _, _ in got)
+    assert list(sd.snippets('')) == []
+
+
+def test_apply_edit_inserts_and_deletes_in_original_script():
+    # 插入：古籍多一字「紞」，原句其余字形不动（繁体数据保持繁体）
+    assert sd.apply_edit('全唐诗/x.json', '如三鼓', '如三鼓', '紞如三鼓', '紞如三鼓') == '紞如三鼓'
+    assert sd.apply_edit('全唐诗/x.json', '風雨夜', '风雨夜', '风雨深夜', '風雨深夜') == '風雨深夜'
+    # 插入的字按目录转成简体
+    assert sd.apply_edit('宋词/x.json', '东风夜', '东风夜', '东风夜放', '東風夜放') == '东风夜放'
+    # 删除：衍字
+    assert sd.apply_edit('全唐诗/x.json', '風雨雨夜', '风雨雨夜', '风雨夜', '風雨夜') == '風雨夜'
 
 
 def test_load_results_requires_rendered_page(tmp_path):
@@ -59,6 +85,16 @@ def test_load_results_requires_rendered_page(tmp_path):
     assert sd.load_results(str(tmp_path / 'nowhere')) == {}
 
 
+def test_analyze_token_picks_the_attested_non_gb2312_char():
+    it = dict(check='kana_bopomofo', file=FILE, n=1, left='银筝不会', right='筝', queries=['q1'])
+    page = sd.RESULT_MARKER + '\n銀箏不會搊箏\n《甲集》卷一\n銀箏不會搊箏也\n《乙集》卷二\n'
+    sd.analyze_token(it, {'q1': page})
+    assert it['status'] == 'fix'
+    assert it['proposed'] == '搊'
+    assert it['candidates'][0]['books'] == 2
+    assert it['candidates'][0]['gb2312'] is False
+
+
 def test_analyze_token_gap_seen_as_box_in_source_is_not_filled():
     it = dict(check='missing_char', file=FILE, n=1, left='只守伯禽法', right='野万云烟', queries=['q1'])
     page = sd.RESULT_MARKER + '\n只守伯禽法口野萬雲煙\n《甲集》卷一\n'
@@ -66,6 +102,15 @@ def test_analyze_token_gap_seen_as_box_in_source_is_not_filled():
     assert it['status'] == 'source_lacuna'
     assert it['lacuna_books'] == ['甲集']
     assert it['proposed'] == ''
+
+
+def test_analyze_line_proposes_the_extra_char():
+    it = dict(check='shi_line_length', file=FILE, s='如三鼓', main=4, prev='纵使相逢', next='铿然一叶', queries=['q1'])
+    page = (sd.RESULT_MARKER + '\n縱使相逢紞如三鼓鏗然一葉\n《甲集》卷一\n'
+            '縱使相逢紞如三鼓鏗然一葉也\n《乙集》卷二\n')
+    sd.analyze_line(it, {'q1': page})
+    assert it['status'] == 'fix'
+    assert it['proposed'] == '紞如三鼓'
 
 
 # ---------------------------------------------------------------- apply

@@ -55,7 +55,14 @@ def to_trad(rel, text):
 
 
 def to_dataset_script(rel, text):
-    return text if is_trad(rel) else T2S.convert(text)
+    """古籍原样文字 → 该目录的写法。简体目录转简体，但生僻字保留原字形：OpenCC 会把它们转成基本平面之外的
+    类推简化字（紞→𬘘、殢→𣨼、篘→𥬠），本库不用这些字形（AGENTS.md：write back with the dataset's own glyphs）。"""
+    if is_trad(rel):
+        return text
+    simp = T2S.convert(text)
+    if len(simp) != len(text):
+        return simp
+    return ''.join(c if ord(s) > 0xffff >= ord(c) else s for c, s in zip(text, simp))
 
 
 def in_gb2312(text):
@@ -95,9 +102,13 @@ RESULT_MARKER = '生成语料表格并进行分析'   # 结果页正文的起点
 
 
 def snippets(text):
-    """识典古籍结果页 → [(原样片段, 简体规整片段, 书名, 出处)]，片段只保留汉字。"""
+    """识典古籍结果页 → [(原样片段, 简体规整片段, 书名, 出处)]，片段只保留汉字。
+
+    结果页每条是「片段 / 空行 /《书名》卷次，作者，版本，页码 / 空行」。出处只取《书名》所在的那一行：
+    若越过换行，会把下一条片段的开头吞掉（出处通常不足 80 字），那一条或被截短、或整条丢失。
+    """
     body = text.split(RESULT_MARKER, 1)[-1]
-    for m in re.finditer(r'([^《》]{6,600}?)\s*《([^》]{1,40})》([^《]{0,80})', body):
+    for m in re.finditer(r'([^《》]{6,600}?)\s*《([^》]{1,40})》([^《\n]{0,80})', body):
         raw = ''.join(c for c in m.group(1) if HAN.match(c))
         norm = T2S.convert(raw)
         if len(norm) != len(raw):          # 简转后长度变化则不做位置映射
