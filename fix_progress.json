@@ -5647,9 +5647,9 @@
         },
         {
           "original": "蔡状元闻说愁眉",
-          "corrected": "蔡状元闻说皱眉",
-          "note": "Collation with 识典古籍 (4 books: 新刻魏仲雪先生批點琵琶記, 朱订琵琶記, 李卓吾先生批評琵琶記); dataset reading attested in none of the retrieved books",
-          "date": "2026-12-22",
+          "corrected": "蔡状元闻说愁眉",
+          "note": "Edition variant, no change: dataset reading attested on 识典古籍 in 彙纂元譜南曲九宮正始, 蔡中郎忠孝傳. The 2026-12-22 collation changed it to 「蔡状元闻说皱眉」 because the result-page parser then dropped these snippets (fixed in scripts/shidian.py snippets()); reverted 2026-12-25.",
+          "date": "2026-12-25",
           "reviewer": "claude-fable-5-2"
         },
         {
@@ -5766,9 +5766,9 @@
         },
         {
           "original": "只怕你公婆绝后",
-          "corrected": "只怕我公婆绝后",
-          "note": "Collation with 识典古籍 (4 books: 三先生合評元本琵琶記, 朱订琵琶記, 李卓吾先生批評琵琶記); dataset reading attested in none of the retrieved books",
-          "date": "2026-12-22",
+          "corrected": "只怕你公婆绝后",
+          "note": "Edition variant, no change: dataset reading attested on 识典古籍 in 南音三籟, 吳歈萃雅, 新刊元本蔡伯喈琵琶記. The 2026-12-22 collation changed it to 「只怕我公婆绝后」 because the result-page parser then dropped these snippets (fixed in scripts/shidian.py snippets()); reverted 2026-12-25.",
+          "date": "2026-12-25",
           "reviewer": "claude-fable-5-2"
         },
         {
@@ -5857,9 +5857,9 @@
         },
         {
           "original": "说着圈套",
-          "corrected": "设着圈套",
-          "note": "Collation with 识典古籍 (3 books: 新刻魏仲雪先生批點琵琶記, 朱订琵琶記, 樂府歌舞臺); dataset reading attested in none of the retrieved books",
-          "date": "2026-12-22",
+          "corrected": "说着圈套",
+          "note": "Edition variant, no change: dataset reading attested on 识典古籍 in 新刊元本蔡伯喈琵琶記, 蔡中郎忠孝傳. The 2026-12-22 collation changed it to 「设着圈套」 because the result-page parser then dropped these snippets (fixed in scripts/shidian.py snippets()); reverted 2026-12-25.",
+          "date": "2026-12-25",
           "reviewer": "claude-fable-5-2"
         },
         {
@@ -6900,9 +6900,9 @@
         },
         {
           "original": "守寡从教髻似雪",
-          "corrected": "守寡从教鬓似雪",
-          "note": "Collation with 识典古籍 (2 books: 吳歈萃雅, 彩雲乘新鐫樂府遏雲編); dataset reading attested in none of the retrieved books",
-          "date": "2026-12-22",
+          "corrected": "守寡从教髻似雪",
+          "note": "Edition variant, no change: dataset reading attested on 识典古籍 in 繡刻演劇六十種, 荆釵記. The 2026-12-22 collation changed it to 「守寡从教鬓似雪」 because the result-page parser then dropped these snippets (fixed in scripts/shidian.py snippets()); reverted 2026-12-25.",
+          "date": "2026-12-25",
           "reviewer": "claude-fable-5-2"
         },
         {
