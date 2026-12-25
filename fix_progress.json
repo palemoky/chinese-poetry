@@ -13705,6 +13705,13 @@
           "note": "Collation markup of the modern edition resolved in title/paragraphs: [X]（Y） → X (X = editor's reading, Y = manuscript); [X] → X (supplied character; [X]□… with matching □ count → X); in poet.tang.50000 Dunhuang section X（Y） → Y (Y = correct character); footnote markers [一]/〖1〗 dropped. Each resolved mark is copied verbatim into notes with up to 4 characters of context. 〖…〗 remarks inside （…） notes and X（Y） elsewhere (（句）, （疑）, （題擬） etc.) left as they are.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "褒公鄂公毛髮動英姿颯爽來酣戰。",
+          "corrected": "褒公鄂公毛髮動，英姿颯爽來酣戰。",
+          "note": "杜甫《丹青引贈曹將軍霸》: missing comma between two 7-character lines; wording unchanged and confirmed on 识典古籍 (《分門集注杜工部詩》卷第十六, 《集千家注杜工部詩集》卷十一)",
+          "date": "2026-12-25",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -14181,6 +14188,13 @@
           "note": "Variant spellings of one poet unified with the authors.tang.json entry that has a biography: simplified chars in traditional text (韩愈、權德舆), 劉义 → 劉叉 (义/叉 look-alike; the same 怨詩 is 劉叉《古怨》 in 《御定全唐詩》卷三九五, 识典古籍), variant glyphs (東方虯/虬、楊淩/凌、劉皁/皂、歐陽袞/衮、羅袞/衮), and the 僧/釋 prefix used in the 樂府 卷 (僧貫休 → 貫休 etc.). The bio-less duplicate author entries were removed.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "君歌且休聽我歌，我歌今與君殊科。",
+          "corrected": "君歌且休聽我歌，我歌今與君殊科。 / 一年明月今宵多，人生由命非由他，有酒不飲奈明何。",
+          "note": "韓愈《八月十五夜贈張功曹》 lacked its last three lines; restored from 识典古籍 (search 我歌今與君殊科一年明月): 《昌黎先生集》卷第三, 《别本韓文考異》卷三, 《東雅堂昌黎集注》卷三, 《韓昌黎詩集編年箋注》卷三 and others all read 一年明月今宵多人生由命非由他有酒不飲奈明何 (some print 柰; dataset form 奈 kept)",
+          "date": "2026-12-25",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
@@ -15788,6 +15802,13 @@
           "note": "Collation markup of the modern edition resolved in title/paragraphs: [X]（Y） → X (X = editor's reading, Y = manuscript); [X] → X (supplied character; [X]□… with matching □ count → X); in poet.tang.50000 Dunhuang section X（Y） → Y (Y = correct character); footnote markers [一]/〖1〗 dropped. Each resolved mark is copied verbatim into notes with up to 4 characters of context. 〖…〗 remarks inside （…） notes and X（Y） elsewhere (（句）, （疑）, （題擬） etc.) left as they are.",
           "date": "2026-11-06",
           "reviewer": "claude-opus-5-5"
+        },
+        {
+          "original": "曾是寂寥金燼暗，斷無消息石榴紅。",
+          "corrected": "曾是寂寥金燼暗，斷無消息石榴紅。 / 斑騅只繫垂楊岸，何處西南任好風。",
+          "note": "李商隱《無題二首 一》 lacked its final couplet (七律 with only 6 lines); restored from 识典古籍 (search 斷無消息石榴紅斑騅): 「斑騅只繫垂楊岸」 in ≥10 books. Last line follows 「任好風」 as in 《御定全唐詩錄》卷七十七, 《李義山詩集注》(朱鶴齡) 卷二下; 本集《李義山詩集》《玉谿生詩詳注》《唐音戊籤》 read 「待好風」 — edition variant",
+          "date": "2026-12-25",
+          "reviewer": "claude-fable-5-2"
         }
       ]
     },
