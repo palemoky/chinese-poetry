@@ -25,7 +25,8 @@ import re
 
 from opencc import OpenCC
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from common import HAN_RANGE, ROOT, read_json, read_text, write_text
+
 cc = OpenCC('t2s')
 
 # 同一人的不同署名（t2s 之后比较）
@@ -38,8 +39,11 @@ FORCE = {
 SKIP = set()
 
 
+NOT_HAN = re.compile(f'[^{HAN_RANGE}]')
+
+
 def norm(s):
-    return re.sub(r'[^㐀-鿿\U00020000-\U0002ffff]', '', cc.convert(s or ''))
+    return NOT_HAN.sub('', cc.convert(s or ''))
 
 
 def author_key(a):
@@ -57,16 +61,15 @@ def sents(p):
 
 
 def load(rel):
-    return json.load(open(os.path.join(ROOT, rel), encoding='utf-8'))
+    return read_json(os.path.join(ROOT, rel))
 
 
 def save(rel, data):
     """按原文件的缩进与结尾换行写回，避免整文件 diff。"""
     path = os.path.join(ROOT, rel)
-    raw = open(path, encoding='utf-8').read()
+    raw = read_text(path)
     indent = len(re.match(r'\[\n( *)', raw).group(1)) if raw.startswith('[\n') else 2
-    with open(path, 'w', encoding='utf-8') as fp:
-        fp.write(json.dumps(data, ensure_ascii=False, indent=indent) + ('\n' if raw.endswith('\n') else ''))
+    write_text(path, json.dumps(data, ensure_ascii=False, indent=indent) + ('\n' if raw.endswith('\n') else ''))
 
 
 class Tang:

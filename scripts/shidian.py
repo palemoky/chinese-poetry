@@ -28,17 +28,15 @@ import os
 import re
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import check_structure as cs  # noqa: E402
+import check_structure as cs
+from common import HAN, HAN_CLASS, ROOT, PatchError, Patches, find_sentence, read_json, read_jsonl, read_tsv, write_json
 
 try:
     from opencc import OpenCC
 except ImportError:
     sys.exit('需要 OpenCC：pip install opencc-python-reimplemented')
 
-ROOT = cs.ROOT
 S2T, T2S = OpenCC('s2t'), OpenCC('t2s')
-HAN = re.compile(r'[㐀-鿿\U00020000-\U0003ffff]')
 PUNCT = set('，。、；：？！“”‘’「」『』《》（）·・ 　,.;:?!…')
 TRAD_DIRS = {'全唐诗', '四书五经', '蒙学'}   # 繁体数据（论语是简体）
 BOXLIKE = set('口囗丶〇')            # 原书缺字方框常被 OCR 成这些字
@@ -90,8 +88,7 @@ def one_edit(a, b):
 
 
 def load(rel):
-    with open(os.path.join(ROOT, rel), encoding='utf-8') as fp:
-        return json.load(fp)
+    return read_json(os.path.join(ROOT, rel))
 
 
 RESULT_MARKER = '生成语料表格并进行分析'   # 结果页正文的起点；search.mjs 只保存此后的部分
@@ -207,8 +204,8 @@ def cmd_build(args):
     for i, it in enumerate(items):
         it['id'] = i
     queries = sorted({q for it in items for q in it['queries']})
-    json.dump(items, open(os.path.join(args.work, 'items.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    json.dump(queries, open(os.path.join(args.work, 'queries.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    write_json(os.path.join(args.work, 'items.json'), items, indent=1)
+    write_json(os.path.join(args.work, 'queries.json'), queries)
     print(f'{args.check}: {len(items)} items, {len(queries)} queries → {args.work}')
     print(f'next: node scripts/shidian/search.mjs {args.work}/queries.json {args.work}/results.jsonl [--cdp URL]')
 
@@ -216,12 +213,13 @@ def cmd_build(args):
 # ---------------------------------------------------------------- analyze
 
 def load_results(work):
+    """{检索词: 结果页文字}。出错的、没渲染出结果列表的不算完成（search.mjs 重跑时会重试，判据与它一致）；
+    零命中的页面 search.mjs 也会写入 RESULT_MARKER，算完成。"""
     res = {}
     path = os.path.join(work, 'results.jsonl')
     if os.path.exists(path):
-        for line in open(path, encoding='utf-8'):
-            r = json.loads(line)
-            if r.get('text') and not r.get('err'):
+        for r in read_jsonl(path):
+            if RESULT_MARKER in (r.get('text') or '') and not r.get('err'):
                 res[r['q']] = r['text']
     return res
 
@@ -243,7 +241,7 @@ def analyze_token(it, res):
                 for rk in range(min(6, len(R)), need - 1, -1):
                     if lk + rk < 4 or (gap and (lk < need or rk < need)):
                         continue
-                    m = re.search(re.escape(L[len(L) - lk:]) + f'([\\u3400-\\u9fff\\U00020000-\\U0003ffff]{{{n}}})' + re.escape(R[:rk]), norm)
+                    m = re.search(re.escape(L[len(L) - lk:]) + f'({HAN_CLASS}{{{n}}})' + re.escape(R[:rk]), norm)
                     if m and (best is None or lk + rk > best[1]):
                         best = (raw[m.start(1):m.end(1)], lk + rk)
             if not best:
@@ -286,13 +284,13 @@ def analyze_line(it, res):
         P = tp[-3:]
     as_is, cand, raw_form, seen = set(), collections.defaultdict(set), {}, set()
     for q in it['queries']:
-        for raw, norm, book, src in snippets(res.get(q, '')):
+        for raw, norm, book, _src in snippets(res.get(q, '')):
             if (norm, book) in seen:
                 continue
             seen.add((norm, book))
             if re.search(re.escape(P) + re.escape(s) + re.escape(N), norm):
                 as_is.add(book)
-            for m in re.finditer(re.escape(P) + f'([\\u3400-\\u9fff\\U00020000-\\U0003ffff]{{{main}}})' + re.escape(N), norm):
+            for m in re.finditer(re.escape(P) + f'({HAN_CLASS}{{{main}}})' + re.escape(N), norm):
                 t = m.group(1)
                 if t != s and one_edit(s, t):
                     cand[t].add(book)
@@ -322,12 +320,12 @@ def apply_edit(rel, orig, norm, target, target_raw):
 
 
 def cmd_analyze(args):
-    items = json.load(open(os.path.join(args.work, 'items.json'), encoding='utf-8'))
+    items = read_json(os.path.join(args.work, 'items.json'))
     res = load_results(args.work)
     missing = {q for it in items for q in it['queries']} - set(res)
     for it in items:
         (analyze_line if it['check'] in LINE_CHECKS else analyze_token)(it, res)
-    json.dump(items, open(os.path.join(args.work, 'items.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    write_json(os.path.join(args.work, 'items.json'), items, indent=1)
     with open(os.path.join(args.work, 'review.tsv'), 'w', encoding='utf-8', newline='') as fp:
         w = csv.writer(fp, delimiter='\t')
         w.writerow(['id', 'status', 'decision', 'file', 'author', 'title', 'original', 'proposed', 'evidence'])
@@ -339,7 +337,8 @@ def cmd_analyze(args):
                      (f" | as-is in {len(it['as_is_books'])}: {', '.join(it['as_is_books'][:3])}" if it['as_is_books'] else '')
             else:
                 original = it['ctx']
-                ev = '; '.join(f"{x['text']}×{x['books']}书{x['hits']}次 {x['sources'][0] if x['sources'] else ''}" for x in it['candidates'][:3])
+                ev = '; '.join(f"{x['text']}×{x['books']}书{x['hits']}次 {x['sources'][0] if x['sources'] else ''}"
+                               for x in it['candidates'][:3])
                 if it.get('lacuna_books'):
                     ev += f" | 原书同缺: {', '.join(it['lacuna_books'][:3])}"
             decision = {'fix': 'accept', 'as_is': 'verified'}.get(it['status'], '')
@@ -366,8 +365,7 @@ def add_fix(progress, rel, fix, date, reviewer):
 
 def write_progress(progress, path):
     recompute_stats(progress)
-    with open(path, 'w', encoding='utf-8') as fp:
-        fp.write(json.dumps(progress, ensure_ascii=False, indent=2) + '\n')
+    write_json(path, progress, indent=2, newline=True)
 
 
 def recompute_stats(progress):
@@ -382,20 +380,42 @@ def recompute_stats(progress):
     st['total_files'] = len(set(cs.iter_files()) | in_scope)
 
 
+def apply_item(patch, it, new, shifts):
+    """把一条审核结论写进 patch（内存中），返回记入 fix_progress 的 corrected 文字。"""
+    base = patch.base(it['idx'])
+    if it['check'] in LINE_CHECKS:
+        path, text = find_sentence(patch, base, it['s'], fields=('paragraphs',))
+        patch.replace(path, text.replace(it['s'], new, 1))
+        return new
+    path = base + (it['field'],) + (() if it['k'] is None else (it['k'],))
+    text = patch.get(path)
+    # start/end 是 build 时的位置；同一行里先写回的替换若改变了长度，后面的位置要跟着挪
+    done = shifts[(patch.path, path)]
+    a = it['start'] + sum(d for at, d in done if at < it['start'])
+    b = a + it['end'] - it['start']
+    if not isinstance(text, str) or text[a:b] != it['token']:
+        raise PatchError(f"该位置已不是「{it['token']}」，数据在 build 之后改过，请重新 build")
+    patch.replace(path, text[:a] + new + text[b:])
+    done.append((it['start'], len(new) - (b - a)))
+    return it['ctx'].replace(it['token'], new, 1)
+
+
 def cmd_apply(args):
-    items = {it['id']: it for it in json.load(open(os.path.join(args.work, 'items.json'), encoding='utf-8'))}
-    rows = list(csv.DictReader(open(os.path.join(args.work, 'review.tsv'), encoding='utf-8'), delimiter='\t'))
+    items = {it['id']: it for it in read_json(os.path.join(args.work, 'items.json'))}
+    rows = read_tsv(os.path.join(args.work, 'review.tsv'))
     progress_path = os.path.join(ROOT, 'fix_progress.json')
-    progress = json.load(open(progress_path, encoding='utf-8'))
-    edits = collections.defaultdict(list)          # (file, idx, field, k) -> [(start, end, new)]
+    progress = read_json(progress_path)
+    patches, shifts = Patches(ROOT), collections.defaultdict(list)
     records = collections.defaultdict(list)
+    n_fix = 0
     for row in rows:
         it, dec = items[int(row['id'])], (row['decision'] or '').strip()
         c = it['candidates'][0] if it['candidates'] else None
         if dec in ('', 'reject'):
             if args.record_pending and it['status'] != 'source_lacuna':
                 records[it['file']].append(dict(original=row['original'], corrected=None, note=(
-                    f"needs_review [{it['check']}]: 识典古籍 evidence insufficient" + (f"; candidates: {row['evidence']}" if row['evidence'] else ''))))
+                    f"needs_review [{it['check']}]: 识典古籍 evidence insufficient"
+                    + (f"; candidates: {row['evidence']}" if row['evidence'] else ''))))
             continue
         if dec == 'verified':
             records[it['file']].append(dict(original=row['original'], corrected=row['original'], note=(
@@ -403,44 +423,18 @@ def cmd_apply(args):
                 f"({', '.join(it.get('as_is_books', [])[:3])}); no change")))
             continue
         new = it['proposed'] if dec == 'accept' else dec
-        if it['check'] in LINE_CHECKS:
-            data = load(it['file'])
-            paras = data[it['idx']]['paragraphs']
-            hits = [(k, p) for k, p in enumerate(paras) if it['s'] in p]
-            if len(hits) != 1 or hits[0][1].count(it['s']) != 1:
-                print(f"skip #{it['id']}: sentence not unique in poem"); continue
-            k, p = hits[0]
-            a = p.index(it['s'])
-            edits[(it['file'], it['idx'], 'paragraphs', k)].append((a, a + len(it['s']), new))
-            corrected = new
-        else:
-            edits[(it['file'], it['idx'], it['field'], it['k'])].append((it['start'], it['end'], new))
-            corrected = it['ctx'].replace(it['token'], new, 1)
+        try:
+            corrected = apply_item(patches[it['file']], it, new, shifts)
+        except PatchError as e:           # 没写回的不记入 fix_progress
+            print(f"skip #{it['id']} {it['file']}#{it['idx']}: {e}")
+            continue
+        n_fix += 1
         src = ', '.join(c['sources'][:2]) if c else ''
         shown = it['s'] if 'token' not in it else ''.join(f'U+{ord(ch):04X}' if cs.PUA.match(ch) else ch for ch in it['token'])
         note = (f"[{it['check']}] {shown} → {new}; 识典古籍"
                 + (f" ({c['books']} books, e.g. {src})" if c else '') + ('' if dec == 'accept' else '; decided by reviewer'))
         records[it['file']].append(dict(original=row['original'], corrected=corrected, note=note))
-
-    by_file = collections.defaultdict(dict)
-    for key, spans in edits.items():
-        by_file[key[0]][key[1:]] = spans
-    for rel, keyed in by_file.items():
-        path = os.path.join(ROOT, rel)
-        raw = open(path, encoding='utf-8').read()
-        data = json.loads(raw)
-        items_ = data if isinstance(data, list) else [data]
-        for (idx, field, k), spans in keyed.items():
-            old = items_[idx][field][k] if k is not None else items_[idx][field]
-            new = old
-            for a, b, txt in sorted(spans, reverse=True):
-                new = new[:a] + txt + new[b:]
-            o, n = json.dumps(old, ensure_ascii=False), json.dumps(new, ensure_ascii=False)
-            if o in raw:
-                raw = raw.replace(o, n, 1)          # 按原文替换，不重新序列化，保持文件格式
-            elif n not in raw:
-                print(f'skip {rel}#{idx}: original text not found')
-        open(path, 'w', encoding='utf-8').write(raw)
+    n_files = patches.save()
 
     for rel, fx in records.items():
         e = progress['reviewed'].get(rel) or dict(fixes=[])
@@ -463,8 +457,7 @@ def cmd_apply(args):
         elif any(x['corrected'] != x['original'] for x in e['fixes']):
             e['status'] = 'fixed'
     write_progress(progress, progress_path)
-    n_fix = sum(len(v) for v in edits.values())
-    print(f'applied {n_fix} edits in {len(by_file)} files; recorded {sum(len(v) for v in records.values())} entries in fix_progress.json')
+    print(f'applied {n_fix} edits in {n_files} files; recorded {sum(len(v) for v in records.values())} entries in fix_progress.json')
 
 
 def main():

@@ -17,27 +17,32 @@
 判定规则：
   - 比对前统一异体（OpenCC 繁简 + Unihan 语义/字形异体），工作目录首次分析时自动下载 Unihan
   - fix：他本读法有 ≥2 种古籍支持，且本库读法在检索到的古籍中一种都没有
-  - 丢字：他本多出一个 GB2312 以外的字、去掉后与本库相同（导入时丢掉的生僻字），同样要求 ≥2 种古籍、本库读法无古籍；审核表 evidence 列标 dropped char
+  - 丢字：他本多出一个 GB2312 以外的字、去掉后与本库相同（导入时丢掉的生僻字），同样要求 ≥2 种古籍、本库读法无古籍；
+    审核表 evidence 列标 dropped char
   - 两读皆有古籍 → 异文不改；一常用一生僻 → 视为异体不改；古书通用字、古今字（INTERCHANGEABLE）不改
 """
 import argparse
 import collections
 import csv
+import hashlib
 import io
 import json
 import os
+import random
 import re
-import sys
 import urllib.request
 import zipfile
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import check_structure as cs  # noqa: E402
-import shidian as sd  # noqa: E402
+import check_structure as cs
+import shidian as sd
+from common import ROOT, PatchError, Patches, find_sentence, read_json, read_text, read_tsv, write_json, write_text
 
-ROOT = cs.ROOT
 STRIDE = 3       # 每隔几句设一个检索点（一条结果片段通常覆盖前后数句）
-UNIHAN_URL = 'https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip'
+# 固定 Unihan 版本并校验：异体归并表随 Unicode 版本变化，用 latest 的话同一批数据前后两次判定可能不同。
+# 升级时两项一起改，并删掉各工作目录里的 variant_map.json 让它重建
+UNIHAN_VERSION = '18.0.0'
+UNIHAN_URL = f'https://www.unicode.org/Public/{UNIHAN_VERSION}/ucd/Unihan.zip'
+UNIHAN_SHA256 = '4c93ea9c1f636451729a840978f1667a53886af37ba854fdcce109721c63d43e'
 # 古书通用、两写皆可的字对：不视为错字
 INTERCHANGEABLE = {frozenset(p) for p in (
     '連聯 閒間 閑間 閒閑 靄藹 蹤縱 晏宴 顛巔 資姿 身生 采採 彩綵 采彩 彫雕 遊游 修脩 沈沉 闇暗 惟唯 唯維 '
@@ -52,7 +57,8 @@ INTERCHANGEABLE |= {frozenset(p) for p in (
     '元原 子仔 胡蝴 的得 的地 得地 鲁卤 梢稍 协叶 每们 着著 那哪 么末 么吗 呵啊 罢吧 哩里 恁您 '
     '交教 叫教 甚什 煞杀 咱喒 偌若 消销 采睬 答搭 匹疋 景影 昏婚 反返 说悦 女汝 帐账 '
     '够勾 桩椿 提题 萧潇 斑班 萍苹 '   # 2026-11 元曲第一批审核中否决的字对
-    '帷帏 怎争 含衔 拚判 拼判 坼拆 沾粘 漫谩 番蕃 耦偶 渺缈 咐付 战颤 绿渌 丘邱 率帅 嫉疾 智知 叙序').split()}   # 2026-12 花间集、四书等审核中否决的用字差异
+    # 2026-12 花间集、四书等审核中否决的用字差异
+    '帷帏 怎争 含衔 拚判 拼判 坼拆 沾粘 漫谩 番蕃 耦偶 渺缈 咐付 战颤 绿渌 丘邱 率帅 嫉疾 智知 叙序').split()}
 
 
 INTERCHANGEABLE_S = {frozenset(sd.T2S.convert(c) for c in p) for p in INTERCHANGEABLE}
@@ -63,42 +69,47 @@ def interchangeable(a, b):
     return frozenset((a, b)) in INTERCHANGEABLE or frozenset((sd.T2S.convert(a), sd.T2S.convert(b))) in INTERCHANGEABLE_S
 
 
+def build_variant_map(variants_txt):
+    """Unihan_Variants.txt → {字: 代表字}：语义异体、字形异体并成一组，以码位最小的为代表（都先转简体）。"""
+    parent = {}
+
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    for line in variants_txt.splitlines():
+        if line.startswith('#') or not line.strip():
+            continue
+        cp, field, val = line.split('\t')
+        if field in ('kSemanticVariant', 'kZVariant'):
+            a = sd.T2S.convert(chr(int(cp[2:], 16)))
+            for v in val.split():
+                b = sd.T2S.convert(chr(int(v.split('<')[0][2:], 16)))
+                ra, rb = find(a), find(b)
+                if ra != rb:
+                    parent[max(ra, rb)] = min(ra, rb)
+    return {c: find(c) for c in parent}
+
+
 def norm_factory(work):
     path = os.path.join(work, 'variant_map.json')
     if not os.path.exists(path):
-        print('downloading Unihan for variant normalization …')
-        data = urllib.request.urlopen(UNIHAN_URL, timeout=120).read()
-        text = zipfile.ZipFile(io.BytesIO(data)).read('Unihan_Variants.txt').decode('utf-8')
-        parent = {}
-
-        def find(x):
-            parent.setdefault(x, x)
-            while parent[x] != x:
-                parent[x] = parent[parent[x]]
-                x = parent[x]
-            return x
-        for line in text.splitlines():
-            if line.startswith('#') or not line.strip():
-                continue
-            cp, field, val = line.split('\t')
-            if field in ('kSemanticVariant', 'kZVariant'):
-                a = sd.T2S.convert(chr(int(cp[2:], 16)))
-                for v in val.split():
-                    b = sd.T2S.convert(chr(int(v.split('<')[0][2:], 16)))
-                    ra, rb = find(a), find(b)
-                    if ra != rb:
-                        parent[max(ra, rb)] = min(ra, rb)
-        json.dump({c: find(c) for c in parent}, open(path, 'w', encoding='utf-8'), ensure_ascii=False)
-    vmap = json.load(open(path, encoding='utf-8'))
+        print(f'downloading Unihan {UNIHAN_VERSION} for variant normalization …')
+        with urllib.request.urlopen(UNIHAN_URL, timeout=120) as resp:
+            data = resp.read()
+        digest = hashlib.sha256(data).hexdigest()
+        if digest != UNIHAN_SHA256:
+            raise SystemExit(f'Unihan.zip 校验和不符（{digest}），下载不完整或文件已被替换：{UNIHAN_URL}')
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            text = z.read('Unihan_Variants.txt').decode('utf-8')
+        write_json(path, build_variant_map(text))
+    vmap = read_json(path)
     return lambda t: ''.join(vmap.get(c, c) for c in sd.T2S.convert(t))
 
 
-def gb(ch):
-    try:
-        sd.T2S.convert(ch).encode('gb2312')
-        return True
-    except UnicodeEncodeError:
-        return False
+gb = sd.in_gb2312
 
 
 # ---------------------------------------------------------------- plan
@@ -122,15 +133,14 @@ def cmd_plan(args):
                               sents=sents, queries=qs))
             queries.extend(qs)
     if args.sample and args.sample < len(poems):   # 抽样试跑：先估计错字率，再决定是否全量检索
-        import random
         keep = set(random.Random(args.seed).sample(range(len(poems)), args.sample))
         poems = [p for i, p in enumerate(poems) if i in keep]
         queries = [q for p in poems for q in p['queries']]
     queries = list(dict.fromkeys(queries))       # 保持作品顺序，便于按作品逐批完成
-    json.dump(poems, open(os.path.join(args.work, 'poems.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    json.dump(queries, open(os.path.join(args.work, 'queries.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    json.dump(dict(dir=args.dir, poems=len(poems), sentences=sum(len(p['sents']) for p in poems), queries=len(queries)),
-              open(os.path.join(args.work, 'plan.json'), 'w'), ensure_ascii=False, indent=1)
+    write_json(os.path.join(args.work, 'poems.json'), poems)
+    write_json(os.path.join(args.work, 'queries.json'), queries)
+    write_json(os.path.join(args.work, 'plan.json'), indent=1, obj=dict(
+        dir=args.dir, poems=len(poems), sentences=sum(len(p['sents']) for p in poems), queries=len(queries)))
     print(f'{args.dir}: {len(poems)} poems, {sum(len(p["sents"]) for p in poems)} sentences, {len(queries)} queries → {args.work}')
 
 
@@ -143,18 +153,10 @@ def applied_path(args):
 
 def load_applied(args):
     path = applied_path(args)
-    return set(json.load(open(path, encoding='utf-8'))) if os.path.exists(path) else set()
+    return set(read_json(path)) if os.path.exists(path) else set()
 
 
-def load_results(work):
-    res = {}
-    path = os.path.join(work, 'results.jsonl')
-    if os.path.exists(path):
-        for line in open(path, encoding='utf-8'):
-            r = json.loads(line)
-            if sd.RESULT_MARKER in r.get('text', '') and not r.get('err'):   # 未渲染出结果的页面不算
-                res[r['q']] = r['text']
-    return res
+load_results = sd.load_results
 
 
 def judge_sentence(norm, s, prev, nxt, snips):
@@ -185,7 +187,7 @@ def judge_sentence(norm, s, prev, nxt, snips):
 
 def cmd_analyze(args):
     norm = norm_factory(args.work)
-    poems = json.load(open(os.path.join(args.work, 'poems.json'), encoding='utf-8'))
+    poems = read_json(os.path.join(args.work, 'poems.json'))
     res = load_results(args.work)
     applied = load_applied(args)
     rows, stat = [], collections.Counter()
@@ -234,8 +236,8 @@ def cmd_analyze(args):
                                                            'original', 'proposed', 'evidence'])
         w.writeheader()
         w.writerows(rows)
-    state = dict(stat, queries_done=sum(1 for q in json.load(open(os.path.join(args.work, 'queries.json'))) if q in res))
-    json.dump(state, open(os.path.join(args.work, 'state.json'), 'w'), ensure_ascii=False, indent=1)
+    state = dict(stat, queries_done=sum(1 for q in read_json(os.path.join(args.work, 'queries.json')) if q in res))
+    write_json(os.path.join(args.work, 'state.json'), state, indent=1)
     print(json.dumps(state, ensure_ascii=False))
     print(f'review: {args.work}/review.tsv ({len(rows)} suspects; 逐条填写 decision = accept / reject / 正确句子，留空的不写回)')
 
@@ -244,9 +246,10 @@ def cmd_analyze(args):
 
 def cmd_apply(args):
     applied = load_applied(args)
-    rows = list(csv.DictReader(open(os.path.join(args.work, 'review.tsv'), encoding='utf-8'), delimiter='\t'))
+    rows = read_tsv(os.path.join(args.work, 'review.tsv'))
     progress_path = os.path.join(ROOT, 'fix_progress.json')
-    progress = json.load(open(progress_path, encoding='utf-8'))
+    progress = read_json(progress_path)
+    patches = Patches(ROOT)
     n = 0
     for row in rows:
         dec = (row['decision'] or '').strip()
@@ -255,22 +258,14 @@ def cmd_apply(args):
                 applied.add(row['key'])        # 已人工否决，不再出现在审核表
             continue
         new = row['proposed'] if dec == 'accept' else dec
-        rel, idx = row['file'], int(row['idx'])
-        raw = open(os.path.join(ROOT, rel), encoding='utf-8').read()
-        data = json.loads(raw)
-        it = data[idx]
-        paras = it.get('paragraphs') or it.get('para') or it.get('content')
-        if isinstance(paras, str):
-            paras = [paras]
-        hits = [(k, para) for k, para in enumerate(paras) if para.count(row['original']) == 1]
-        if len(hits) != 1:
-            print(f"skip {row['key']}: sentence not unique"); continue
-        k, para = hits[0]
-        newp = para.replace(row['original'], new, 1)
-        o, nw = json.dumps(para, ensure_ascii=False), json.dumps(newp, ensure_ascii=False)
-        if o not in raw:
-            print(f"skip {row['key']}: text changed"); continue
-        open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(raw.replace(o, nw, 1))
+        rel = row['file']
+        try:
+            patch = patches[rel]
+            path, para = find_sentence(patch, patch.base(int(row['idx'])), row['original'])
+            patch.replace(path, para.replace(row['original'], new, 1))
+        except PatchError as e:
+            print(f"skip {row['key']}: {e}")
+            continue
         e = sd.add_fix(progress, rel, dict(original=row['original'], corrected=new, note=(
             f"Collation with 识典古籍 ({row['evidence']}); dataset reading attested in none of the retrieved books"
             + ('' if dec == 'accept' else '; corrected by reviewer'))), args.date, args.reviewer)
@@ -278,18 +273,19 @@ def cmd_apply(args):
             e['status'] = 'fixed'
         applied.add(row['key'])
         n += 1
+    # 全部在内存里改完才写盘：先数据，再进度与已处理清单，中途出错不会留下改了数据却没有记录的状态
+    patches.save()
     sd.write_progress(progress, progress_path)
-    with open(applied_path(args), 'w', encoding='utf-8') as fp:
-        json.dump(sorted(applied), fp, ensure_ascii=False, indent=0)
-        fp.write('\n')
+    write_json(applied_path(args), sorted(applied), indent=0, newline=True)
     print(f'applied {n} corrections; {len(applied)} items closed in total')
 
 
 # ---------------------------------------------------------------- report / next
 
 def cmd_report(args):
-    plan = json.load(open(os.path.join(args.work, 'plan.json')))
-    state = json.load(open(os.path.join(args.work, 'state.json'))) if os.path.exists(os.path.join(args.work, 'state.json')) else {}
+    plan = read_json(os.path.join(args.work, 'plan.json'))
+    state_path = os.path.join(args.work, 'state.json')
+    state = read_json(state_path) if os.path.exists(state_path) else {}
     applied = len(load_applied(args))
     qd = state.get('queries_done', 0)
     table = '\n'.join([
@@ -301,17 +297,17 @@ def cmd_report(args):
         f"| 待审核疑似错字 | {state.get('sent_suspect', 0):,} |",
         f"| 已处理（写回或否决） | {applied:,} |",
         f"| 更新时间 | {args.date} |" if args.date else ''])
-    doc = open(args.doc, encoding='utf-8').read()
+    doc = read_text(args.doc)
     a, b = '<!-- progress:start -->', '<!-- progress:end -->'
     doc = doc[:doc.index(a) + len(a)] + '\n' + table.strip() + '\n' + doc[doc.index(b):]
-    open(args.doc, 'w', encoding='utf-8').write(doc)
+    write_text(args.doc, doc)
     print(table)
 
 
 def cmd_next(args):
-    plan = json.load(open(os.path.join(args.work, 'plan.json')))
+    plan = read_json(os.path.join(args.work, 'plan.json'))
     res = load_results(args.work)
-    q = json.load(open(os.path.join(args.work, 'queries.json')))
+    q = read_json(os.path.join(args.work, 'queries.json'))
     left = sum(1 for x in q if x not in res)
     print(f"{plan['dir']}: {len(q) - left:,}/{len(q):,} queries done, {left:,} left")
     print(f'  node scripts/shidian/search.mjs {args.work}/queries.json {args.work}/results.jsonl --limit 1200')
@@ -321,15 +317,27 @@ def cmd_next(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
-    p = sub.add_parser('plan'); p.add_argument('--dir', required=True); p.add_argument('--work', required=True)
+    p = sub.add_parser('plan')
+    p.add_argument('--dir', required=True)
+    p.add_argument('--work', required=True)
     p.add_argument('--match', help='只取文件名含此串的文件，如 poet.tang')
-    p.add_argument('--sample', type=int, help='随机抽取 N 首（试跑用）'); p.add_argument('--seed', type=int, default=1)
-    p = sub.add_parser('analyze'); p.add_argument('--work', required=True); p.add_argument('--applied')
-    p = sub.add_parser('apply'); p.add_argument('--work', required=True); p.add_argument('--applied')
-    p.add_argument('--reviewer', required=True); p.add_argument('--date', required=True)
-    p = sub.add_parser('report'); p.add_argument('--work', required=True); p.add_argument('--doc', required=True)
-    p.add_argument('--date'); p.add_argument('--applied')
-    p = sub.add_parser('next'); p.add_argument('--work', required=True)
+    p.add_argument('--sample', type=int, help='随机抽取 N 首（试跑用）')
+    p.add_argument('--seed', type=int, default=1)
+    p = sub.add_parser('analyze')
+    p.add_argument('--work', required=True)
+    p.add_argument('--applied')
+    p = sub.add_parser('apply')
+    p.add_argument('--work', required=True)
+    p.add_argument('--applied')
+    p.add_argument('--reviewer', required=True)
+    p.add_argument('--date', required=True)
+    p = sub.add_parser('report')
+    p.add_argument('--work', required=True)
+    p.add_argument('--doc', required=True)
+    p.add_argument('--date')
+    p.add_argument('--applied')
+    p = sub.add_parser('next')
+    p.add_argument('--work', required=True)
     args = ap.parse_args()
     args.work = os.path.expanduser(args.work)
     {'plan': cmd_plan, 'analyze': cmd_analyze, 'apply': cmd_apply, 'report': cmd_report, 'next': cmd_next}[args.cmd](args)

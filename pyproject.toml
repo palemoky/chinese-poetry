@@ -1,0 +1,36 @@
+# 数据集维护脚本（scripts/）与测试的环境配置；数据本身不需要安装任何东西。
+#   uv sync            建环境（含 pytest、ruff）
+#   uv run pytest      跑测试
+#   uv run ruff check  代码检查
+[project]
+name = "chinese-poetry-tools"
+version = "0"
+description = "chinese-poetry 数据集的质检与对勘脚本"
+requires-python = ">=3.9"
+dependencies = ["opencc-python-reimplemented"]
+
+[dependency-groups]
+dev = ["pytest>=7", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py39"
+extend-exclude = ["宋词", "strains"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "SIM", "UP", "I"]
+ignore = [
+    "B905",   # zip(strict=) 要 Python 3.10
+    "SIM108", # 不强求三元表达式
+    "SIM905", # 字对表写成一个字符串再 split，便于增删
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["check_structure", "collate", "common", "recheck", "shidian", "twin_collate"]

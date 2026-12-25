@@ -23,16 +23,14 @@ import csv
 import json
 import os
 import re
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import shidian as sd  # noqa: E402
+import shidian as sd
+from common import HAN_RANGE, ROOT, PatchError, Patches, find_sentence, read_json, read_tsv, write_json
 
-ROOT = sd.ROOT
 SNAPSHOT = os.path.join(ROOT, 'docs', '宋词对勘.recheck.tsv')
 FIELDS = ['key', 'past', 'file', 'idx', 'author', 'title', 'original', 'proposed', 'k']
 NOISE = set('頁')                                    # 页码混入片段
-SKIP_PUNCT = re.compile(r'[^㐀-鿿\U00020000-\U0003ffff□{}]')
+SKIP_PUNCT = re.compile(f'[^{HAN_RANGE}□{{}}]')
 
 
 def book_name(b):
@@ -60,14 +58,14 @@ def context(text, at, step, n=5):
 
 def poem_text(rel, idx, cache):
     if rel not in cache:
-        cache[rel] = json.load(open(os.path.join(ROOT, rel), encoding='utf-8'))
+        cache[rel] = read_json(os.path.join(ROOT, rel))
     return SKIP_PUNCT.sub('', ''.join(cache[rel][idx]['paragraphs']))
 
 
 def cmd_snapshot(args):
     """由完整审核表生成快照；只需运行一次，结果随仓库提交。"""
-    rows = list(csv.DictReader(open(args.review, encoding='utf-8'), delimiter='\t'))
-    done = {r['key'] for r in csv.DictReader(open(args.skip, encoding='utf-8'), delimiter='\t')}
+    rows = read_tsv(args.review)
+    done = {r['key'] for r in read_tsv(args.skip)}
     out, missing, cache = [], [], {}
     for r in rows:
         if r['key'] in done:
@@ -90,7 +88,7 @@ def cmd_snapshot(args):
 def cmd_plan(args):
     os.makedirs(args.work, exist_ok=True)
     items, queries, cache = [], [], {}
-    for r in csv.DictReader(open(SNAPSHOT, encoding='utf-8'), delimiter='\t'):
+    for r in read_tsv(SNAPSHOT):
         k = int(r['k'])
         text = poem_text(r['file'], int(r['idx']), cache)
         at = locate(text, r, k)
@@ -103,20 +101,9 @@ def cmd_plan(args):
         items.append(dict(r, k=k, L=L, R=R, ql=ql, qr=qr))
         queries.extend(q for q in (ql, qr) if len(q) >= 3)
     queries = list(dict.fromkeys(queries))
-    json.dump(items, open(os.path.join(args.work, 'items.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    json.dump(queries, open(os.path.join(args.work, 'queries.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    write_json(os.path.join(args.work, 'items.json'), items)
+    write_json(os.path.join(args.work, 'queries.json'), queries)
     print(f'{len(items)} items, {len(queries)} queries → {args.work}')
-
-
-def load_results(work):
-    res = {}
-    path = os.path.join(work, 'results.jsonl')
-    if os.path.exists(path):
-        for line in open(path, encoding='utf-8'):
-            r = json.loads(line)
-            if sd.RESULT_MARKER in r.get('text', '') and not r.get('err'):
-                res[r['q']] = r['text']
-    return res
 
 
 def votes(it, res):
@@ -147,8 +134,8 @@ def verdict(past, a, b):
 
 
 def cmd_analyze(args):
-    items = json.load(open(os.path.join(args.work, 'items.json'), encoding='utf-8'))
-    res = load_results(args.work)
+    items = read_json(os.path.join(args.work, 'items.json'))
+    res = sd.load_results(args.work)
     rows, stat = [], collections.Counter()
     for it in items:
         if not all(q in res for q in (it['ql'], it['qr']) if len(q) >= 3):
@@ -174,28 +161,26 @@ def cmd_analyze(args):
                                                            'proposed_books', 'other'])
         w.writeheader()
         w.writerows(rows)
-    state = dict(stat, queries_done=sum(1 for q in json.load(open(os.path.join(args.work, 'queries.json'), encoding='utf-8')) if q in res))
-    json.dump(state, open(os.path.join(args.work, 'state.json'), 'w'), ensure_ascii=False, indent=1)
+    state = dict(stat, queries_done=sum(1 for q in read_json(os.path.join(args.work, 'queries.json')) if q in res))
+    write_json(os.path.join(args.work, 'state.json'), state, indent=1)
     print(json.dumps(state, ensure_ascii=False))
 
 
 def cmd_apply(args):
     """按人工裁定表写回：fix 改正错字，revert 撤销误改的异文。collate.py apply 不处理已关闭的条目。"""
     progress_path = os.path.join(ROOT, 'fix_progress.json')
-    progress = json.load(open(progress_path, encoding='utf-8'))
+    progress = read_json(progress_path)
+    patches = Patches(ROOT)
     n = collections.Counter()
-    for r in csv.DictReader(open(args.decisions, encoding='utf-8'), delimiter='\t'):
-        path = os.path.join(ROOT, r['file'])
-        raw = open(path, encoding='utf-8').read()
-        paras = json.loads(raw)[int(r['idx'])]['paragraphs']
-        hits = [p for p in paras if p.count(r['current']) == 1]
-        old = json.dumps(hits[0], ensure_ascii=False) if len(hits) == 1 else None
-        if old is None or raw.count(old) != 1:
-            print('skip', r['key'], r['current'])
+    for r in read_tsv(args.decisions):
+        try:
+            patch = patches[r['file']]
+            path, para = find_sentence(patch, patch.base(int(r['idx'])), r['current'], fields=('paragraphs',))
+            patch.replace(path, para.replace(r['current'], r['new'], 1))
+        except PatchError as e:
+            print('skip', r['key'], r['current'], e)
             n['skip'] += 1
             continue
-        new = json.dumps(hits[0].replace(r['current'], r['new'], 1), ensure_ascii=False)
-        open(path, 'w', encoding='utf-8').write(raw.replace(old, new, 1))
         e = progress['reviewed'][r['file']]
         fixes = e.setdefault('fixes', [])
         if r['action'] == 'revert':
@@ -205,6 +190,7 @@ def cmd_apply(args):
                        note=f"Recheck with directed 识典古籍 search: dataset reading not found; {r['evidence']}"),
                        args.date, args.reviewer)
         n[r['action']] += 1
+    patches.save()
     sd.write_progress(progress, progress_path)
     print(dict(n))
 

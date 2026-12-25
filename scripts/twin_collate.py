@@ -32,18 +32,17 @@ import difflib
 import json
 import os
 import re
-import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import check_structure as cs  # noqa: E402
-import collate  # noqa: E402
-import shidian as sd  # noqa: E402
+import check_structure as cs
+import collate
+import shidian as sd
+from common import HAN_CLASS, ROOT, PatchError, Patches, find_sentence, read_json, read_tsv, write_json
 
-ROOT = cs.ROOT
 TARGETS = ['五代诗词/huajianji', '五代诗词/nantang', '蒙学/tangshisanbaishou.json', '蒙学/qianjiashi.json',
            '水墨唐诗/shuimotangshi.json']
 REF_DIRS = ['全唐诗', '宋词']
-HANX = r'[㐀-鿿\U00020000-\U0003ffff]'
+REVIEW_FIELDS = ['verdict', 'file', 'path', 'poem', 'sent', 'mine', 'mine_books', 'ref_file', 'ref_idx', 'ref_sent',
+                 'theirs', 'theirs_books', 'pos', 'other', 'mine_src', 'theirs_src', 'decision', 'char']
 ORDER = {'fix_target': 0, 'fix_ref': 1, 'glyph': 2, 'weak': 3, 'variant': 4}
 
 
@@ -59,12 +58,6 @@ def walk(node, path=()):
     elif isinstance(node, list):
         for i, v in enumerate(node):
             yield from walk(v, path + (i,))
-
-
-def node_at(data, path):
-    for p in path:
-        data = data[p]
-    return data
 
 
 def title_of(it):
@@ -95,7 +88,7 @@ def cmd_plan(args):
     for rel in cs.iter_files():
         if rel.split(os.sep)[0] not in REF_DIRS or is_target(rel, args.targets) or f'{os.sep}error{os.sep}' in rel:
             continue
-        for idx, it, lines in cs.iter_poems(rel):
+        for idx, _it, lines in cs.iter_poems(rel):
             for s in cs.sentences(lines):
                 n = norm(s)
                 if n in want:
@@ -105,11 +98,13 @@ def cmd_plan(args):
     diffs, matched = [], 0
     for t in targets:
         c = collections.Counter(r for s in t['ns'] if len(s) >= 4 for r in hit.get(s, ()))
-        best = [r for r, n in c.most_common(1) if n >= 2 and n >= len(t['ns']) * 0.25]
-        if not best:
+        if not c:
+            continue
+        # 命中句数并列时取文件、下标靠前的：hit 的值是集合，遍历顺序随哈希种子变，不能靠先后顺序决定
+        (rel, idx), n = min(c.items(), key=lambda kv: (-kv[1], kv[0]))
+        if n < 2 or n < len(t['ns']) * 0.25:
             continue
         matched += 1
-        rel, idx = best[0]
         if rel not in ref_cache:
             ref_cache[rel] = sd.load(rel)
         rit = ref_cache[rel][idx]
@@ -133,13 +128,12 @@ def cmd_plan(args):
 
     queries = []
     for it in diffs:
-        tr = lambda s: sd.to_trad(it['file'], s)  # noqa: E731
-        prev, sent, nxt, k = tr(it['prev']), tr(it['sent']), tr(it['next']), it['pos']
+        prev, sent, nxt = (sd.to_trad(it['file'], it[f]) for f in ('prev', 'sent', 'next'))
+        k = it['pos']
         it['queries'] = [q for q in ((prev + sent[:k])[-5:], (sent[k + 1:] + nxt)[:5]) if len(q) >= 4]
         queries += it['queries']
-    json.dump(diffs, open(os.path.join(args.work, 'diffs.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    json.dump(list(dict.fromkeys(queries)), open(os.path.join(args.work, 'queries.json'), 'w', encoding='utf-8'),
-              ensure_ascii=False)
+    write_json(os.path.join(args.work, 'diffs.json'), diffs)
+    write_json(os.path.join(args.work, 'queries.json'), list(dict.fromkeys(queries)))
     print(f'{matched}/{len(targets)} poems matched, {len(diffs)} one-char diffs, '
           f'{len(set(queries))} queries → {args.work}')
 
@@ -151,7 +145,7 @@ def key_of(file, path, sent, pos):
 
 
 def load_applied(path):
-    return set(json.load(open(path, encoding='utf-8'))) if path and os.path.exists(path) else set()
+    return set(read_json(path)) if path and os.path.exists(path) else set()
 
 
 def cmd_analyze(args):
@@ -159,13 +153,13 @@ def cmd_analyze(args):
     res = sd.load_results(args.work)
     applied = load_applied(args.applied)
     rows = []
-    for it in json.load(open(os.path.join(args.work, 'diffs.json'), encoding='utf-8')):
+    for it in read_json(os.path.join(args.work, 'diffs.json')):
         if key_of(it['file'], json.dumps(it['path']), it['sent'], it['pos']) in applied:
             continue                                   # 已审核
         if not all(q in res for q in it['queries']):
             continue                                   # 检索未完成
-        tr = lambda s: norm(sd.to_trad(it['file'], s))  # noqa: E731
-        prev, sent, nxt, k = tr(it['prev']), tr(it['sent']), tr(it['next']), it['pos']
+        prev, sent, nxt = (norm(sd.to_trad(it['file'], it[f])) for f in ('prev', 'sent', 'next'))
+        k = it['pos']
         L, R = (prev + sent[:k])[-2:], (sent[k + 1:] + nxt)[:2]
         if len(L) < 2:
             R = (sent[k + 1:] + nxt)[:4 - len(L)]
@@ -179,10 +173,10 @@ def cmd_analyze(args):
                 if (n, book) in seen:
                     continue
                 seen.add((n, book))
-                for m in re.finditer(re.escape(L) + f'({HANX})' + re.escape(R), n):
+                for m in re.finditer(re.escape(L) + f'({HAN_CLASS})' + re.escape(R), n):
                     books[m.group(1)].add(book)
         a, b = len(books.get(mine, ())), len(books.get(theirs, ()))
-        if collate.gb(it['mine']) != collate.gb(it['theirs']):
+        if sd.in_gb2312(it['mine']) != sd.in_gb2312(it['theirs']):
             verdict = 'glyph'
         elif b >= 2 and a == 0:
             verdict = 'fix_target'
@@ -201,7 +195,7 @@ def cmd_analyze(args):
                          theirs_src='；'.join(sorted(books.get(theirs, ()))[:3]), decision='', char=''))
     rows.sort(key=lambda r: (ORDER[r['verdict']], r['file']))
     with open(os.path.join(args.work, 'review.tsv'), 'w', encoding='utf-8', newline='') as fp:
-        w = csv.DictWriter(fp, fieldnames=list(rows[0]), delimiter='\t')
+        w = csv.DictWriter(fp, fieldnames=REVIEW_FIELDS, delimiter='\t')
         w.writeheader()
         w.writerows(rows)
     print(dict(collections.Counter(r['verdict'] for r in rows)), f'— {len(rows)} analyzed → {args.work}/review.tsv')
@@ -209,24 +203,21 @@ def cmd_analyze(args):
 
 # ---------------------------------------------------------------- apply
 
-def edit(progress, rel, path, sent, k, ch, note, reviewer, date):
-    """改正文中的一字；若标题（词牌·首句）含同一句，一并改。"""
-    raw = open(os.path.join(ROOT, rel), encoding='utf-8').read()
-    node = node_at(json.loads(raw), path)
-    hits = [p for p in node['paragraphs'] if p.count(sent) == 1]
-    if len(hits) != 1:
-        return f'skip {rel}{path}: 「{sent}」 not unique'
+def edit(patches, progress, rel, path, sent, k, ch, note, reviewer, date):
+    """改正文中的一字；若标题（词牌·首句）含同一句，一并改。只改内存中的 patch，由调用方统一写盘。"""
+    path = tuple(path)
     new_sent = sent[:k] + ch + sent[k + 1:]
-    pairs = [(hits[0], hits[0].replace(sent, new_sent, 1))]
-    for key in ('title', 'rhythmic'):
-        if isinstance(node.get(key), str) and sent in node[key]:
-            pairs.append((node[key], node[key].replace(sent, new_sent)))
-    for o, n in pairs:
-        o, n = json.dumps(o, ensure_ascii=False), json.dumps(n, ensure_ascii=False)
-        if raw.count(o) != 1:
-            return f'skip {rel}{path}: {o} not unique in file'
-        raw = raw.replace(o, n, 1)
-    open(os.path.join(ROOT, rel), 'w', encoding='utf-8').write(raw)
+    try:
+        patch = patches[rel]
+        where, para = find_sentence(patch, path, sent, fields=('paragraphs',))
+        changes = [(where, para.replace(sent, new_sent, 1))]
+        node = patch.get(path)
+        for key in ('title', 'rhythmic'):
+            if isinstance(node.get(key), str) and sent in node[key]:
+                changes.append((path + (key,), node[key].replace(sent, new_sent)))
+        patch.replace_many(changes)
+    except PatchError as e:
+        return f'skip {rel}{list(path)}: {e}'
     e = sd.add_fix(progress, rel, dict(original=sent, corrected=new_sent, note=note), date, reviewer)
     if e.get('status') == 'clean':
         e['status'] = 'fixed'
@@ -234,10 +225,11 @@ def edit(progress, rel, path, sent, k, ch, note, reviewer, date):
 
 
 def cmd_apply(args):
-    rows = list(csv.DictReader(open(os.path.join(args.work, 'review.tsv'), encoding='utf-8'), delimiter='\t'))
+    rows = read_tsv(os.path.join(args.work, 'review.tsv'))
     progress_path = os.path.join(ROOT, 'fix_progress.json')
-    progress = json.load(open(progress_path, encoding='utf-8'))
+    progress = read_json(progress_path)
     applied = load_applied(args.applied)
+    patches = Patches(ROOT)
     n = 0
     for r in rows:
         d, k = r['decision'].strip(), int(r['pos'])
@@ -249,12 +241,14 @@ def cmd_apply(args):
             ch = r['char'] or sd.to_dataset_script(r['file'], sd.to_trad(r['ref_file'], r['theirs']))
             note = (f"Twin collation with {r['ref_file']}#{r['ref_idx']} ({r['ref_sent']}); 识典古籍: 「{r['theirs']}」 in "
                     f"{r['theirs_books']} books ({r['theirs_src']}), dataset reading 「{r['mine']}」 in {r['mine_books']}")
-            err = edit(progress, r['file'], json.loads(r['path']), r['sent'], k, ch, note, args.reviewer, args.date)
+            err = edit(patches, progress, r['file'], json.loads(r['path']), r['sent'], k, ch, note,
+                       args.reviewer, args.date)
         elif d == 'ref':
             ch = r['char'] or sd.to_dataset_script(r['ref_file'], sd.to_trad(r['file'], r['mine']))
             note = (f"Twin collation with {r['file']} ({r['sent']}); 识典古籍: 「{r['mine']}」 in "
                     f"{r['mine_books']} books ({r['mine_src']}), dataset reading 「{r['theirs']}」 in {r['theirs_books']}")
-            err = edit(progress, r['ref_file'], [int(r['ref_idx'])], r['ref_sent'], k, ch, note, args.reviewer, args.date)
+            err = edit(patches, progress, r['ref_file'], [int(r['ref_idx'])], r['ref_sent'], k, ch, note,
+                       args.reviewer, args.date)
         else:
             continue
         if err:
@@ -262,11 +256,10 @@ def cmd_apply(args):
         else:
             applied.add(key)
             n += 1
+    patches.save()
     sd.write_progress(progress, progress_path)
     if args.applied:
-        with open(args.applied, 'w', encoding='utf-8') as fp:
-            json.dump(sorted(applied), fp, ensure_ascii=False, indent=0)
-            fp.write('\n')
+        write_json(args.applied, sorted(applied), indent=0, newline=True)
     print(f'applied {n} corrections; {len(applied)} items closed in total')
 
 

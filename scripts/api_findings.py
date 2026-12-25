@@ -28,7 +28,8 @@ import json
 import os
 import re
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from common import ROOT, read_json
+
 HEADER = ['id', '作者', '题目', '问题', '详情', '建议']
 ADVICE = {
     '唐宋重复收录': '确认归属朝代后删除其中一条',
@@ -63,8 +64,7 @@ def poem_key(poem):
 
 def collect(root):
     def load(rel):
-        with open(os.path.join(root, rel), encoding='utf-8') as f:
-            return json.load(f)
+        return read_json(os.path.join(root, rel))
 
     tang = rel_glob(root, '全唐诗/poet.tang.*.json')
     song = rel_glob(root, '全唐诗/poet.song.*.json')

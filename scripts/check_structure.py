@@ -31,7 +31,8 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from common import HAN_RANGE, ROOT, read_json, write_json
+
 SKIP = {'author', 'rank', 'settings', '表面结构字', 'error', 'fix_progress'}
 SKIP_DIRS = {'loader', 'strains', 'images', 'rank', 'error', 'scripts', 'docs', '.git', '.claude', '.github'}
 
@@ -41,7 +42,7 @@ PLACEHOLDER = re.compile(r'\{[^}]*\}')               # {疒} 等生僻字占位�
 FOOTNOTE = re.compile(r'\[\d+\]|〖\d+〗')          # 脚注 / 校注标号 [1] 〖1〗
 ZAYAN_TITLE = re.compile(r'[歌行吟引曲謠谣辭辞詞词句]')  # 歌行杂言、摘句，句长本就不齐
 ASCII_RES = re.compile(r'[A-Za-z0-9]+')
-HANZI = re.compile(r'[\u3400-\u9fff\U00020000-\U0003ffff\ue000-\uf8ff□〇]')
+HANZI = re.compile(f'[{HAN_RANGE}\ue000-\uf8ff□〇]')   # 计字数：汉字、私用区字、缺字与占位
 CYRILLIC_GREEK = re.compile(r'[Ѐ-ӿͰ-Ͽ]')
 BOX_DRAWING = re.compile(r'[\u2500-\u257f\ufffd]')   # 制表符号乱码与 U+FFFD 替换符（GBK 字节错位）
 DUP_PUNCT = re.compile(r'？。|！。|。。|，，|、、')                 # 已规整过的重复标点
@@ -61,6 +62,7 @@ SIMPLIFIED_IN_TRAD = dict(zip(
     '帶來將隨蓋壯墮樓裝萊隱數峽魚寢禪穩屬挾慘彈礙愜篋蔣狀義蕭膽屢鞏螿愛蠅兩蟬糧傯單夾糝陝聰襪憚嶢摻浹俠齎麥顏矚蠨徑牆趨艤毿嬃'
     '贈妝懼鄲撾殫鈷鼴黲聞題餘殘筆紛獻響賜屨擔嬋飆狹輈籙莢颸蛺囑飀鯷時東誰聲過樂問語經尋斷雖謝說陳齊擬條環爐瓊騰顛綿樣賒鵑線'
     '塊縫覲鉞饗倆僂顥澠鱉徠窶訖硤釁滲孌纇嚲驦襴獮鑕檮幫溮檸'))
+HANZI_BMP = re.compile(r'[\u4e00-\u9fff]')
 TRAD_POEM_FILE = re.compile(r'^全唐诗/poet\.[a-z]+\.\d+\.json$')
 
 
@@ -80,9 +82,6 @@ def non_gb2312_hanzi(text):
         except UnicodeEncodeError:
             n += 1
     return n
-
-
-HANZI_BMP = re.compile(r'[\u4e00-\u9fff]')
 
 
 def check_simplified_in_trad(rel, idx, it, lines, report):
@@ -108,17 +107,23 @@ STRICT = ('bad_json', 'cyrillic_greek', 'kana_bopomofo', 'symbol_garble', 'box_d
 AUTHOR_TABLE = re.compile(r'(^|/)authors?\.[^/]*\.json$')   # 作者表：全唐诗/authors.*.json、宋词/author.song.json 等
 
 
-def iter_files():
+def walk_files():
+    """数据目录下的全部文件（相对路径），目录与文件名都按字典序。"""
     for dirpath, dirs, filenames in os.walk(ROOT):
         dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
         for f in sorted(filenames):
-            if f.endswith('.json') and not any(s in f for s in SKIP):
-                yield os.path.relpath(os.path.join(dirpath, f), ROOT)
+            yield os.path.relpath(os.path.join(dirpath, f), ROOT)
+
+
+def iter_files():
+    for rel in walk_files():
+        f = os.path.basename(rel)
+        if f.endswith('.json') and not any(s in f for s in SKIP):
+            yield rel
 
 
 def iter_poems(rel):
-    with open(os.path.join(ROOT, rel), encoding='utf-8') as fp:
-        data = json.load(fp)
+    data = read_json(os.path.join(ROOT, rel))
     items = data if isinstance(data, list) else [data]
     for idx, it in enumerate(items):
         if not isinstance(it, dict):
@@ -149,6 +154,14 @@ def sentences(lines):
     return out
 
 
+# 各字段做哪些字符检查。标题里有合法的数字、字母与半角标点，只查乱码；作者名另查制表符号与 U+FFFD
+GARBLES = (('cyrillic_greek', CYRILLIC_GREEK), ('kana_bopomofo', KANA_BOPOMOFO), ('symbol_garble', SYMBOL_GARBLE))
+TITLE_CHECKS = GARBLES + (('bare_pua', PUA),)
+AUTHOR_GARBLES = GARBLES + (('box_drawing', BOX_DRAWING), ('bare_pua', PUA))
+BODY_CHECKS = GARBLES + (('box_drawing', BOX_DRAWING), ('bare_pua', PUA), ('ascii_residue', ASCII_RES),
+                         ('dup_punct', DUP_PUNCT), ('half_width_punct', HALF_PUNCT))
+
+
 def label(it):
     return f"{it.get('author', '')}《{it.get('title') or it.get('rhythmic') or ''}》"
 
@@ -156,9 +169,7 @@ def label(it):
 def check_chars(rel, idx, it, lines, report):
     for line in lines:
         body = FOOTNOTE.sub('', PLACEHOLDER.sub('', line))
-        for kind, rx in (('cyrillic_greek', CYRILLIC_GREEK), ('kana_bopomofo', KANA_BOPOMOFO),
-                         ('symbol_garble', SYMBOL_GARBLE), ('box_drawing', BOX_DRAWING), ('bare_pua', PUA), ('ascii_residue', ASCII_RES),
-                         ('dup_punct', DUP_PUNCT), ('half_width_punct', HALF_PUNCT)):
+        for kind, rx in BODY_CHECKS:
             for m in rx.finditer(body):
                 report(kind, rel, idx, it, line, token=m.group())
         if '□' in line:
@@ -168,15 +179,10 @@ def check_chars(rel, idx, it, lines, report):
         text = it.get(field)
         if isinstance(text, str):
             body = PLACEHOLDER.sub('', text)
-            for kind, rx in (('cyrillic_greek', CYRILLIC_GREEK), ('kana_bopomofo', KANA_BOPOMOFO),
-                             ('symbol_garble', SYMBOL_GARBLE), ('bare_pua', PUA)):
+            for kind, rx in TITLE_CHECKS:
                 for m in rx.finditer(body):
                     report(kind, rel, idx, it, f'[{field}] {text}', token=m.group())
     check_author_name(rel, idx, it, it.get('author'), 'author', report)
-
-
-AUTHOR_GARBLES = (('cyrillic_greek', CYRILLIC_GREEK), ('kana_bopomofo', KANA_BOPOMOFO),
-                  ('symbol_garble', SYMBOL_GARBLE), ('box_drawing', BOX_DRAWING), ('bare_pua', PUA))
 
 
 def check_author_name(rel, idx, it, name, field, report):
@@ -192,18 +198,14 @@ def check_author_name(rel, idx, it, name, field, report):
 
 
 def iter_author_tables():
-    for dirpath, dirs, filenames in os.walk(ROOT):
-        dirs[:] = sorted(d for d in dirs if d not in SKIP_DIRS)
-        for f in sorted(filenames):
-            rel = os.path.relpath(os.path.join(dirpath, f), ROOT)
-            if AUTHOR_TABLE.search(rel.replace(os.sep, '/')):
-                yield rel
+    for rel in walk_files():
+        if AUTHOR_TABLE.search(rel.replace(os.sep, '/')):
+            yield rel
 
 
 def check_author_tables(report):
     for rel in iter_author_tables():
-        with open(os.path.join(ROOT, rel), encoding='utf-8') as fp:
-            data = json.load(fp)
+        data = read_json(os.path.join(ROOT, rel))
         for idx, it in enumerate(data if isinstance(data, list) else []):
             if isinstance(it, dict):
                 check_author_name(rel, idx, {'author': it.get('name'), 'title': '作者表'}, it.get('name'), 'name', report)
@@ -334,13 +336,10 @@ def main():
 
     counts = {k: len(v) for k, v in sorted(by_kind.items())}
     if args.write_baseline:
-        with open(args.write_baseline, 'w', encoding='utf-8') as fp:
-            json.dump(counts, fp, ensure_ascii=False, indent=2)
-            fp.write('\n')
+        write_json(args.write_baseline, counts, indent=2, newline=True)
         print(f'\nbaseline written: {args.write_baseline}')
     if args.baseline:
-        with open(args.baseline, encoding='utf-8') as fp:
-            base = json.load(fp)
+        base = read_json(args.baseline)
         worse = {k: (base.get(k, 0), counts.get(k, 0)) for k in STRICT if counts.get(k, 0) > base.get(k, 0)}
         better = {k: (base.get(k, 0), counts.get(k, 0)) for k in base if counts.get(k, 0) < base[k]}
         if better:

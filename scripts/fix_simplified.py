@@ -19,8 +19,8 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from check_structure import ROOT, SIMPLIFIED_IN_TRAD, written_in_simplified  # noqa: E402
+from check_structure import SIMPLIFIED_IN_TRAD, written_in_simplified
+from common import ROOT, read_text, write_text
 
 RECORD = os.path.join(ROOT, 'docs', '繁体混入简化字.tsv')
 FORMATS = (dict(ensure_ascii=False, indent=4), dict(ensure_ascii=False, indent=2))
@@ -49,8 +49,7 @@ def main():
     records, skipped_files = [], []
     for path in sorted(glob.glob(os.path.join(ROOT, '全唐诗', 'poet.*.json'))):
         rel = os.path.relpath(path, ROOT)
-        with open(path, encoding='utf-8') as fp:
-            raw = fp.read()
+        raw = read_text(path)
         data = json.loads(raw)
         dumps = dumps_like(data, raw)
         if dumps is None:
@@ -81,10 +80,9 @@ def main():
         if changed and args.apply:
             new = dumps(data)
             # 只允许被替换的字不同：长度相同，逐字差异都是表中的一对
-            assert len(new) == len(raw), rel
-            assert all(a == b or SIMPLIFIED_IN_TRAD.get(a) == b for a, b in zip(raw, new)), rel
-            with open(path, 'w', encoding='utf-8') as fp:
-                fp.write(new)
+            if len(new) != len(raw) or any(a != b and SIMPLIFIED_IN_TRAD.get(a) != b for a, b in zip(raw, new)):
+                raise SystemExit(f'{rel}: 重新生成的文本与原文有预期之外的差异，未写回')
+            write_text(path, new)
 
     print(f'{sum(per_char.values())} 处，{len(per_char)} 个字，{len({r[0] for r in records})} 个文件，{len(records)} 行')
     print('  ' + ' '.join(f'{c}→{SIMPLIFIED_IN_TRAD[c]}:{n}' for c, n in per_char.most_common()))
